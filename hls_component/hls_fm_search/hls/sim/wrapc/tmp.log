@@ -1,0 +1,9 @@
+====================================
+Reference: ATGCATGC
+Pattern:   ATG
+Running HLS C-Simulation...
+====================================
+Matches found (diff): 2
+Match block starts at SA index (low): 1
+====================================
+>> TEST PASSED!

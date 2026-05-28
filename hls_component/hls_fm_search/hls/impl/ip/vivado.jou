@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Wed Apr  8 23:51:07 2026
+# Process ID         : 6356
+# Current directory  : C:/Users/Nathan/Documents/SANDS/hls_component/hls_fm_search/hls/impl/ip
+# Command line       : vivado.exe -notrace -mode batch -source run_ippack.tcl
+# Log file           : C:/Users/Nathan/Documents/SANDS/hls_component/hls_fm_search/hls/impl/ip/vivado.log
+# Journal file       : C:/Users/Nathan/Documents/SANDS/hls_component/hls_fm_search/hls/impl/ip\vivado.jou
+# Running On         : DESKTOP-046Q175
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i7-12700KF
+# CPU Frequency      : 3610 MHz
+# CPU Physical cores : 12
+# CPU Logical cores  : 20
+# Host memory        : 34212 MB
+# Swap memory        : 3892 MB
+# Total Virtual      : 38105 MB
+# Available Virtual  : 6029 MB
+#-----------------------------------------------------------
+source run_ippack.tcl -notrace

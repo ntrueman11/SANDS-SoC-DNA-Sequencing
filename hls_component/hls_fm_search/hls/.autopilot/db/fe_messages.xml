@@ -1,0 +1,36 @@
+<xilinx:hls_fe_msgs>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="directive:1:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="directive" ARG_PragmaFunction="hls_fm_search" ARG_PragmaIsValid="1" ARG_PragmaOptions="name=hls_fm_search" ARG_PragmaType="top" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="../fm_index_hls.cpp:19:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="hls_fm_search" ARG_PragmaIsValid="1" ARG_PragmaOptions="m_axi port=idx_data bundle=gmem_idx depth=1" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="../fm_index_hls.cpp:20:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="hls_fm_search" ARG_PragmaIsValid="1" ARG_PragmaOptions="m_axi port=pattern bundle=gmem_pat depth=128" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="../fm_index_hls.cpp:22:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="hls_fm_search" ARG_PragmaIsValid="1" ARG_PragmaOptions="s_axilite port=pattern_len bundle=control" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="../fm_index_hls.cpp:23:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="hls_fm_search" ARG_PragmaIsValid="1" ARG_PragmaOptions="s_axilite port=return bundle=control" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="../fm_index_hls.cpp:26:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="hls_fm_search" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=local_count complete dim=1" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="../fm_index_hls.cpp:29:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="hls_fm_search" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="../fm_index_hls.cpp:44:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="hls_fm_search" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="../fm_index_hls.cpp:52:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="hls_fm_search" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=3" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_INLINE" msg_id="214-178" msg_severity="INFO" msg_loc="../fm_index_hls.cpp:18:0" msg_body="Inlining function 'get_alpha_idx(unsigned char)' into 'hls_fm_search'">
+        <args Callee="get_alpha_idx(unsigned char)" Callee-DebugLoc="File ../fm_index_hls.cpp Line 3 Column 0" Caller="hls_fm_search" Caller-DebugLoc="File ../fm_index_hls.cpp Line 18 Column 0"/>
+    </msg>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="../fm_index_hls.cpp:25:11" msg_body="Applying array_partition to 'local_count': Complete partitioning on dimension 1.">
+        <args Dim="1" Mode="Complete" UOName="local_count"/>
+    </msg>
+</xilinx:hls_fe_msgs>
+

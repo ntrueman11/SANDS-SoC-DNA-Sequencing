@@ -1,0 +1,33 @@
+{
+  "0": {
+    "basicblocks": 27,
+    "calls": "1",
+    "control_depth": 5,
+    "def_use_depth": 7,
+    "file": "fm_index_hls.cpp",
+    "fileloc": 14,
+    "instructions": 119,
+    "loads": {
+      "L": 3,
+      "T": 5
+    },
+    "memory_accesses": 11,
+    "name": "hls_fm_search",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 137
+  },
+  "1": {
+    "basicblocks": 12,
+    "calls": "",
+    "control_depth": 0,
+    "def_use_depth": 1,
+    "file": "fm_index_hls.cpp",
+    "fileloc": 3,
+    "instructions": 18,
+    "memory_accesses": 0,
+    "name": "get_alpha_idx",
+    "total_instructions": 18
+  }
+}

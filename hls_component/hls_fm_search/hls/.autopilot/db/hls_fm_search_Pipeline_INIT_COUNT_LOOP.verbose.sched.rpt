@@ -1,0 +1,288 @@
+
+
+================================================================
+== Vitis HLS Report for 'hls_fm_search_Pipeline_INIT_COUNT_LOOP'
+================================================================
+* Date:           Wed Apr  8 23:32:40 2026
+
+* Version:        2025.1 (Build 6135595 on May 21 2025)
+* Project:        hls_fm_search
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: zynquplus
+* Target device:  xczu9eg-ffvb1156-2-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.300 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |                    Pipeline                    |
+    |   min   |   max   |    min   |    max   | min | max |                      Type                      |
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+    |       21|       21|  0.210 us|  0.210 us|   12|   12|  loop auto-rewind stp (delay=0 clock cycles(s))|
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                   |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |     Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- INIT_COUNT_LOOP  |       19|       19|        12|          2|          1|     5|       yes|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 2
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
++ Individual pipeline summary: 
+  * Pipeline-0: initiation interval (II) = 2, depth = 12
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 12
+* Pipeline : 1
+  Pipeline-0 : II = 2, D = 12, States = { 1 2 3 4 5 6 7 8 9 10 11 12 }
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 
+4 --> 5 
+5 --> 6 
+6 --> 7 
+7 --> 8 
+8 --> 9 
+9 --> 10 
+10 --> 11 
+11 --> 12 
+12 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 1.52>
+ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%i = alloca i32 1" [../fm_index_hls.cpp:28]   --->   Operation 15 'alloca' 'i' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 16 [1/1] (0.00ns)   --->   "%local_count = alloca i32 1" [../fm_index_hls.cpp:25]   --->   Operation 16 'alloca' 'local_count' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 17 [1/1] (0.00ns)   --->   "%local_count_1 = alloca i32 1" [../fm_index_hls.cpp:25]   --->   Operation 17 'alloca' 'local_count_1' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 18 [1/1] (0.00ns)   --->   "%local_count_2 = alloca i32 1" [../fm_index_hls.cpp:25]   --->   Operation 18 'alloca' 'local_count_2' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 19 [1/1] (0.00ns)   --->   "%local_count_3 = alloca i32 1" [../fm_index_hls.cpp:25]   --->   Operation 19 'alloca' 'local_count_3' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 20 [1/1] (0.00ns)   --->   "%local_count_4 = alloca i32 1" [../fm_index_hls.cpp:25]   --->   Operation 20 'alloca' 'local_count_4' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 21 [1/1] (0.00ns)   --->   "%p_cast25_read = read i2 @_ssdm_op_Read.ap_auto.i2, i2 %p_cast25"   --->   Operation 21 'read' 'p_cast25_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 22 [1/1] (0.00ns)   --->   "%add_ln28_read = read i64 @_ssdm_op_Read.ap_auto.i64, i64 %add_ln28"   --->   Operation 22 'read' 'add_ln28_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 23 [1/1] (0.00ns)   --->   "%zext_ln28_read = read i5 @_ssdm_op_Read.ap_auto.i5, i5 %zext_ln28"   --->   Operation 23 'read' 'zext_ln28_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 24 [1/1] (0.00ns)   --->   "%tmp_9 = read i2 @_ssdm_op_Read.ap_auto.i2, i2 %empty"   --->   Operation 24 'read' 'tmp_9' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 25 [1/1] (0.00ns)   --->   "%p_cast25_cast = zext i2 %p_cast25_read"   --->   Operation 25 'zext' 'p_cast25_cast' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 26 [1/1] (0.00ns)   --->   "%zext_ln28_cast = zext i5 %zext_ln28_read"   --->   Operation 26 'zext' 'zext_ln28_cast' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 27 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %gmem_idx, void @empty, i32 0, i32 0, void @empty_0, i32 0, i32 115782278, void @empty_1, void @empty_2, void @empty_0, i32 16, i32 16, i32 16, i32 16, void @empty_0, void @empty_0, i32 4294967295, i32 0, i32 0"   --->   Operation 27 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 28 [1/1] (0.54ns)   --->   "%empty_24 = icmp_eq  i2 %tmp_9, i2 0"   --->   Operation 28 'icmp' 'empty_24' <Predicate = true> <Delay = 0.54> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.54> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 29 [1/1] (0.42ns)   --->   "%store_ln28 = store i3 0, i3 %i" [../fm_index_hls.cpp:28]   --->   Operation 29 'store' 'store_ln28' <Predicate = true> <Delay = 0.42>
+ST_1 : Operation 30 [1/1] (0.00ns)   --->   "%br_ln0 = br void %for.inc"   --->   Operation 30 'br' 'br_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 31 [1/1] (0.00ns)   --->   "%i_2 = load i3 %i" [../fm_index_hls.cpp:28]   --->   Operation 31 'load' 'i_2' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 32 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i32 %gmem_idx"   --->   Operation 32 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 33 [1/1] (0.67ns)   --->   "%icmp_ln28 = icmp_eq  i3 %i_2, i3 5" [../fm_index_hls.cpp:28]   --->   Operation 33 'icmp' 'icmp_ln28' <Predicate = true> <Delay = 0.67> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.67> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 34 [1/1] (0.67ns)   --->   "%add_ln28_1 = add i3 %i_2, i3 1" [../fm_index_hls.cpp:28]   --->   Operation 34 'add' 'add_ln28_1' <Predicate = true> <Delay = 0.67> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.67> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 35 [1/1] (0.00ns)   --->   "%br_ln28 = br i1 %icmp_ln28, void %for.inc.split, void %for.end.exitStub" [../fm_index_hls.cpp:28]   --->   Operation 35 'br' 'br_ln28' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 36 [1/1] (0.00ns)   --->   "%shl_ln = bitconcatenate i5 @_ssdm_op_BitConcatenate.i5.i3.i2, i3 %i_2, i2 0" [../fm_index_hls.cpp:30]   --->   Operation 36 'bitconcatenate' 'shl_ln' <Predicate = (!icmp_ln28)> <Delay = 0.00>
+ST_1 : Operation 37 [1/1] (0.00ns)   --->   "%zext_ln30 = zext i5 %shl_ln" [../fm_index_hls.cpp:30]   --->   Operation 37 'zext' 'zext_ln30' <Predicate = (!icmp_ln28)> <Delay = 0.00>
+ST_1 : Operation 38 [1/1] (1.08ns)   --->   "%add_ln30 = add i64 %zext_ln30, i64 %add_ln28_read" [../fm_index_hls.cpp:30]   --->   Operation 38 'add' 'add_ln30' <Predicate = (!icmp_ln28)> <Delay = 1.08> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.08> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 39 [1/1] (0.00ns)   --->   "%trunc_ln1 = partselect i62 @_ssdm_op_PartSelect.i62.i64.i32.i32, i64 %add_ln30, i32 2, i32 63" [../fm_index_hls.cpp:30]   --->   Operation 39 'partselect' 'trunc_ln1' <Predicate = (!icmp_ln28)> <Delay = 0.00>
+ST_1 : Operation 40 [1/1] (0.00ns)   --->   "%sext_ln30 = sext i62 %trunc_ln1" [../fm_index_hls.cpp:30]   --->   Operation 40 'sext' 'sext_ln30' <Predicate = (!icmp_ln28)> <Delay = 0.00>
+ST_1 : Operation 41 [1/1] (0.00ns)   --->   "%gmem_idx_addr = getelementptr i32 %gmem_idx, i64 %sext_ln30" [../fm_index_hls.cpp:30]   --->   Operation 41 'getelementptr' 'gmem_idx_addr' <Predicate = (!icmp_ln28)> <Delay = 0.00>
+ST_1 : Operation 42 [1/1] (0.00ns)   --->   "%br_ln30 = br i1 %empty_24, void, void %for.inc.split._crit_edge_ifconv" [../fm_index_hls.cpp:30]   --->   Operation 42 'br' 'br_ln30' <Predicate = (!icmp_ln28)> <Delay = 0.00>
+ST_1 : Operation 43 [1/1] (0.42ns)   --->   "%store_ln28 = store i3 %add_ln28_1, i3 %i" [../fm_index_hls.cpp:28]   --->   Operation 43 'store' 'store_ln28' <Predicate = (!icmp_ln28)> <Delay = 0.42>
+
+State 2 <SV = 1> <Delay = 7.30>
+ST_2 : Operation 44 [8/8] (7.30ns)   --->   "%empty_25 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem_idx_addr, i64 %p_cast25_cast" [../fm_index_hls.cpp:30]   --->   Operation 44 'readreq' 'empty_25' <Predicate = (!icmp_ln28)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 3 <SV = 2> <Delay = 7.30>
+ST_3 : Operation 45 [7/8] (7.30ns)   --->   "%empty_25 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem_idx_addr, i64 %p_cast25_cast" [../fm_index_hls.cpp:30]   --->   Operation 45 'readreq' 'empty_25' <Predicate = (!icmp_ln28)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 4 <SV = 3> <Delay = 7.30>
+ST_4 : Operation 46 [6/8] (7.30ns)   --->   "%empty_25 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem_idx_addr, i64 %p_cast25_cast" [../fm_index_hls.cpp:30]   --->   Operation 46 'readreq' 'empty_25' <Predicate = (!icmp_ln28)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 5 <SV = 4> <Delay = 7.30>
+ST_5 : Operation 47 [5/8] (7.30ns)   --->   "%empty_25 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem_idx_addr, i64 %p_cast25_cast" [../fm_index_hls.cpp:30]   --->   Operation 47 'readreq' 'empty_25' <Predicate = (!icmp_ln28)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 6 <SV = 5> <Delay = 7.30>
+ST_6 : Operation 48 [4/8] (7.30ns)   --->   "%empty_25 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem_idx_addr, i64 %p_cast25_cast" [../fm_index_hls.cpp:30]   --->   Operation 48 'readreq' 'empty_25' <Predicate = (!icmp_ln28)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 7 <SV = 6> <Delay = 7.30>
+ST_7 : Operation 49 [3/8] (7.30ns)   --->   "%empty_25 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem_idx_addr, i64 %p_cast25_cast" [../fm_index_hls.cpp:30]   --->   Operation 49 'readreq' 'empty_25' <Predicate = (!icmp_ln28)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 8 <SV = 7> <Delay = 7.30>
+ST_8 : Operation 50 [2/8] (7.30ns)   --->   "%empty_25 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem_idx_addr, i64 %p_cast25_cast" [../fm_index_hls.cpp:30]   --->   Operation 50 'readreq' 'empty_25' <Predicate = (!icmp_ln28)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 9 <SV = 8> <Delay = 7.30>
+ST_9 : Operation 51 [1/8] (7.30ns)   --->   "%empty_25 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem_idx_addr, i64 %p_cast25_cast" [../fm_index_hls.cpp:30]   --->   Operation 51 'readreq' 'empty_25' <Predicate = (!icmp_ln28)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 10 <SV = 9> <Delay = 7.30>
+ST_10 : Operation 52 [1/1] (0.00ns)   --->   "%specpipeline_ln29 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, void @empty_0" [../fm_index_hls.cpp:29]   --->   Operation 52 'specpipeline' 'specpipeline_ln29' <Predicate = (!icmp_ln28)> <Delay = 0.00>
+ST_10 : Operation 53 [1/1] (0.00ns)   --->   "%speclooptripcount_ln25 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 5, i64 5, i64 5" [../fm_index_hls.cpp:25]   --->   Operation 53 'speclooptripcount' 'speclooptripcount_ln25' <Predicate = (!icmp_ln28)> <Delay = 0.00>
+ST_10 : Operation 54 [1/1] (0.00ns)   --->   "%specloopname_ln28 = specloopname void @_ssdm_op_SpecLoopName, void @empty_16" [../fm_index_hls.cpp:28]   --->   Operation 54 'specloopname' 'specloopname_ln28' <Predicate = (!icmp_ln28)> <Delay = 0.00>
+ST_10 : Operation 55 [1/1] (7.30ns)   --->   "%gmem_idx_addr_read = read i32 @_ssdm_op_Read.m_axi.p1i32, i32 %gmem_idx_addr" [../fm_index_hls.cpp:30]   --->   Operation 55 'read' 'gmem_idx_addr_read' <Predicate = (!icmp_ln28)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_10 : Operation 86 [1/1] (0.00ns)   --->   "%local_count_load = load i32 %local_count"   --->   Operation 86 'load' 'local_count_load' <Predicate = (icmp_ln28)> <Delay = 0.00>
+ST_10 : Operation 87 [1/1] (0.00ns)   --->   "%local_count_1_load = load i32 %local_count_1"   --->   Operation 87 'load' 'local_count_1_load' <Predicate = (icmp_ln28)> <Delay = 0.00>
+ST_10 : Operation 88 [1/1] (0.00ns)   --->   "%local_count_2_load = load i32 %local_count_2"   --->   Operation 88 'load' 'local_count_2_load' <Predicate = (icmp_ln28)> <Delay = 0.00>
+ST_10 : Operation 89 [1/1] (0.00ns)   --->   "%local_count_3_load = load i32 %local_count_3"   --->   Operation 89 'load' 'local_count_3_load' <Predicate = (icmp_ln28)> <Delay = 0.00>
+ST_10 : Operation 90 [1/1] (0.00ns)   --->   "%local_count_4_load = load i32 %local_count_4"   --->   Operation 90 'load' 'local_count_4_load' <Predicate = (icmp_ln28)> <Delay = 0.00>
+ST_10 : Operation 91 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i32P0A, i32 %local_count_4_out, i32 %local_count_4_load"   --->   Operation 91 'write' 'write_ln0' <Predicate = (icmp_ln28)> <Delay = 0.00>
+ST_10 : Operation 92 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i32P0A, i32 %local_count_3_out, i32 %local_count_3_load"   --->   Operation 92 'write' 'write_ln0' <Predicate = (icmp_ln28)> <Delay = 0.00>
+ST_10 : Operation 93 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i32P0A, i32 %local_count_2_out, i32 %local_count_2_load"   --->   Operation 93 'write' 'write_ln0' <Predicate = (icmp_ln28)> <Delay = 0.00>
+ST_10 : Operation 94 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i32P0A, i32 %local_count_1_out, i32 %local_count_1_load"   --->   Operation 94 'write' 'write_ln0' <Predicate = (icmp_ln28)> <Delay = 0.00>
+ST_10 : Operation 95 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i32P0A, i32 %local_count_out, i32 %local_count_load"   --->   Operation 95 'write' 'write_ln0' <Predicate = (icmp_ln28)> <Delay = 0.00>
+ST_10 : Operation 96 [1/1] (0.42ns)   --->   "%ret_ln0 = ret"   --->   Operation 96 'ret' 'ret_ln0' <Predicate = (icmp_ln28)> <Delay = 0.42>
+
+State 11 <SV = 10> <Delay = 7.30>
+ST_11 : Operation 56 [1/1] (7.30ns)   --->   "%gmem_idx_addr_read_1 = read i32 @_ssdm_op_Read.m_axi.p1i32, i32 %gmem_idx_addr" [../fm_index_hls.cpp:30]   --->   Operation 56 'read' 'gmem_idx_addr_read_1' <Predicate = (!icmp_ln28 & !empty_24)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_11 : Operation 57 [1/1] (0.00ns)   --->   "%trunc_ln30 = trunc i32 %gmem_idx_addr_read_1" [../fm_index_hls.cpp:30]   --->   Operation 57 'trunc' 'trunc_ln30' <Predicate = (!icmp_ln28 & !empty_24)> <Delay = 0.00>
+ST_11 : Operation 58 [1/1] (0.00ns)   --->   "%br_ln30 = br void %for.inc.split._crit_edge_ifconv" [../fm_index_hls.cpp:30]   --->   Operation 58 'br' 'br_ln30' <Predicate = (!icmp_ln28 & !empty_24)> <Delay = 0.00>
+
+State 12 <SV = 11> <Delay = 1.96>
+ST_12 : Operation 59 [1/1] (0.00ns) (grouped into LUT with out node lshr_ln30)   --->   "%phi_ln30 = phi i24 %trunc_ln30, void, i24 0, void %for.inc.split" [../fm_index_hls.cpp:30]   --->   Operation 59 'phi' 'phi_ln30' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 60 [1/1] (0.00ns)   --->   "%local_count_load_1 = load i32 %local_count"   --->   Operation 60 'load' 'local_count_load_1' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 61 [1/1] (0.00ns)   --->   "%local_count_1_load_1 = load i32 %local_count_1"   --->   Operation 61 'load' 'local_count_1_load_1' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 62 [1/1] (0.00ns)   --->   "%local_count_2_load_1 = load i32 %local_count_2"   --->   Operation 62 'load' 'local_count_2_load_1' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 63 [1/1] (0.00ns)   --->   "%local_count_3_load_1 = load i32 %local_count_3"   --->   Operation 63 'load' 'local_count_3_load_1' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 64 [1/1] (0.00ns)   --->   "%local_count_4_load_1 = load i32 %local_count_4"   --->   Operation 64 'load' 'local_count_4_load_1' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 65 [1/1] (0.00ns) (grouped into LUT with out node lshr_ln30)   --->   "%tmp = bitconcatenate i56 @_ssdm_op_BitConcatenate.i56.i24.i32, i24 %phi_ln30, i32 %gmem_idx_addr_read" [../fm_index_hls.cpp:30]   --->   Operation 65 'bitconcatenate' 'tmp' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 66 [1/1] (1.51ns) (out node of the LUT)   --->   "%lshr_ln30 = lshr i56 %tmp, i56 %zext_ln28_cast" [../fm_index_hls.cpp:30]   --->   Operation 66 'lshr' 'lshr_ln30' <Predicate = true> <Delay = 1.51> <CoreInst = "Shifter">   --->   Core 75 'Shifter' <Latency = 0> <II = 1> <Delay = 1.51> <FuncUnit> <Opcode : 'shl' 'lshr' 'ashr'> <InPorts = 2> <OutPorts = 1>
+ST_12 : Operation 67 [1/1] (0.00ns)   --->   "%local_count_5 = trunc i56 %lshr_ln30" [../fm_index_hls.cpp:30]   --->   Operation 67 'trunc' 'local_count_5' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 68 [1/1] (0.67ns)   --->   "%icmp_ln30 = icmp_eq  i3 %i_2, i3 0" [../fm_index_hls.cpp:30]   --->   Operation 68 'icmp' 'icmp_ln30' <Predicate = true> <Delay = 0.67> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.67> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_12 : Operation 69 [1/1] (0.67ns)   --->   "%icmp_ln30_1 = icmp_eq  i3 %i_2, i3 1" [../fm_index_hls.cpp:30]   --->   Operation 69 'icmp' 'icmp_ln30_1' <Predicate = true> <Delay = 0.67> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.67> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_12 : Operation 70 [1/1] (0.67ns)   --->   "%icmp_ln30_2 = icmp_eq  i3 %i_2, i3 2" [../fm_index_hls.cpp:30]   --->   Operation 70 'icmp' 'icmp_ln30_2' <Predicate = true> <Delay = 0.67> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.67> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_12 : Operation 71 [1/1] (0.67ns)   --->   "%icmp_ln30_3 = icmp_eq  i3 %i_2, i3 3" [../fm_index_hls.cpp:30]   --->   Operation 71 'icmp' 'icmp_ln30_3' <Predicate = true> <Delay = 0.67> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.67> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_12 : Operation 72 [1/1] (0.00ns) (grouped into LUT with out node local_count_10)   --->   "%or_ln30 = or i1 %icmp_ln30, i1 %icmp_ln30_1" [../fm_index_hls.cpp:30]   --->   Operation 72 'or' 'or_ln30' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 74 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.28> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_12 : Operation 73 [1/1] (0.00ns) (grouped into LUT with out node local_count_10)   --->   "%or_ln30_1 = or i1 %icmp_ln30_2, i1 %icmp_ln30_3" [../fm_index_hls.cpp:30]   --->   Operation 73 'or' 'or_ln30_1' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 74 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.28> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_12 : Operation 74 [1/1] (0.00ns) (grouped into LUT with out node local_count_10)   --->   "%or_ln30_2 = or i1 %or_ln30_1, i1 %or_ln30" [../fm_index_hls.cpp:30]   --->   Operation 74 'or' 'or_ln30_2' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 74 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.28> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_12 : Operation 75 [1/1] (0.44ns) (out node of the LUT)   --->   "%local_count_10 = select i1 %or_ln30_2, i32 %local_count_4_load_1, i32 %local_count_5" [../fm_index_hls.cpp:30]   --->   Operation 75 'select' 'local_count_10' <Predicate = true> <Delay = 0.44> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.44> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_12 : Operation 76 [1/1] (0.44ns)   --->   "%local_count_9 = select i1 %icmp_ln30_3, i32 %local_count_5, i32 %local_count_3_load_1" [../fm_index_hls.cpp:30]   --->   Operation 76 'select' 'local_count_9' <Predicate = true> <Delay = 0.44> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.44> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_12 : Operation 77 [1/1] (0.44ns)   --->   "%local_count_8 = select i1 %icmp_ln30_2, i32 %local_count_5, i32 %local_count_2_load_1" [../fm_index_hls.cpp:30]   --->   Operation 77 'select' 'local_count_8' <Predicate = true> <Delay = 0.44> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.44> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_12 : Operation 78 [1/1] (0.44ns)   --->   "%local_count_7 = select i1 %icmp_ln30_1, i32 %local_count_5, i32 %local_count_1_load_1" [../fm_index_hls.cpp:30]   --->   Operation 78 'select' 'local_count_7' <Predicate = true> <Delay = 0.44> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.44> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_12 : Operation 79 [1/1] (0.44ns)   --->   "%local_count_6 = select i1 %icmp_ln30, i32 %local_count_5, i32 %local_count_load_1" [../fm_index_hls.cpp:30]   --->   Operation 79 'select' 'local_count_6' <Predicate = true> <Delay = 0.44> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.44> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_12 : Operation 80 [1/1] (0.00ns)   --->   "%store_ln25 = store i32 %local_count_10, i32 %local_count_4" [../fm_index_hls.cpp:25]   --->   Operation 80 'store' 'store_ln25' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 81 [1/1] (0.00ns)   --->   "%store_ln25 = store i32 %local_count_9, i32 %local_count_3" [../fm_index_hls.cpp:25]   --->   Operation 81 'store' 'store_ln25' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 82 [1/1] (0.00ns)   --->   "%store_ln25 = store i32 %local_count_8, i32 %local_count_2" [../fm_index_hls.cpp:25]   --->   Operation 82 'store' 'store_ln25' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 83 [1/1] (0.00ns)   --->   "%store_ln25 = store i32 %local_count_7, i32 %local_count_1" [../fm_index_hls.cpp:25]   --->   Operation 83 'store' 'store_ln25' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 84 [1/1] (0.00ns)   --->   "%store_ln25 = store i32 %local_count_6, i32 %local_count" [../fm_index_hls.cpp:25]   --->   Operation 84 'store' 'store_ln25' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 85 [1/1] (0.00ns)   --->   "%br_ln28 = br void %for.inc" [../fm_index_hls.cpp:28]   --->   Operation 85 'br' 'br_ln28' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 10.000ns, clock uncertainty: 2.700ns.
+
+ <State 1>: 1.527ns
+The critical path consists of the following:
+	'store' operation 0 bit ('store_ln28', ../fm_index_hls.cpp:28) of constant 0 on local variable 'i', ../fm_index_hls.cpp:28 [25]  (0.427 ns)
+	'load' operation 3 bit ('i', ../fm_index_hls.cpp:28) on local variable 'i', ../fm_index_hls.cpp:28 [28]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln28', ../fm_index_hls.cpp:28) [30]  (0.673 ns)
+	'store' operation 0 bit ('store_ln28', ../fm_index_hls.cpp:28) of variable 'add_ln28_1', ../fm_index_hls.cpp:28 on local variable 'i', ../fm_index_hls.cpp:28 [77]  (0.427 ns)
+
+ <State 2>: 7.300ns
+The critical path consists of the following:
+	bus request operation ('empty_25', ../fm_index_hls.cpp:30) on port 'gmem_idx' (../fm_index_hls.cpp:30) [43]  (7.300 ns)
+
+ <State 3>: 7.300ns
+The critical path consists of the following:
+	bus request operation ('empty_25', ../fm_index_hls.cpp:30) on port 'gmem_idx' (../fm_index_hls.cpp:30) [43]  (7.300 ns)
+
+ <State 4>: 7.300ns
+The critical path consists of the following:
+	bus request operation ('empty_25', ../fm_index_hls.cpp:30) on port 'gmem_idx' (../fm_index_hls.cpp:30) [43]  (7.300 ns)
+
+ <State 5>: 7.300ns
+The critical path consists of the following:
+	bus request operation ('empty_25', ../fm_index_hls.cpp:30) on port 'gmem_idx' (../fm_index_hls.cpp:30) [43]  (7.300 ns)
+
+ <State 6>: 7.300ns
+The critical path consists of the following:
+	bus request operation ('empty_25', ../fm_index_hls.cpp:30) on port 'gmem_idx' (../fm_index_hls.cpp:30) [43]  (7.300 ns)
+
+ <State 7>: 7.300ns
+The critical path consists of the following:
+	bus request operation ('empty_25', ../fm_index_hls.cpp:30) on port 'gmem_idx' (../fm_index_hls.cpp:30) [43]  (7.300 ns)
+
+ <State 8>: 7.300ns
+The critical path consists of the following:
+	bus request operation ('empty_25', ../fm_index_hls.cpp:30) on port 'gmem_idx' (../fm_index_hls.cpp:30) [43]  (7.300 ns)
+
+ <State 9>: 7.300ns
+The critical path consists of the following:
+	bus request operation ('empty_25', ../fm_index_hls.cpp:30) on port 'gmem_idx' (../fm_index_hls.cpp:30) [43]  (7.300 ns)
+
+ <State 10>: 7.300ns
+The critical path consists of the following:
+	bus read operation ('gmem_idx_addr_read', ../fm_index_hls.cpp:30) on port 'gmem_idx' (../fm_index_hls.cpp:30) [44]  (7.300 ns)
+
+ <State 11>: 7.300ns
+The critical path consists of the following:
+	bus read operation ('gmem_idx_addr_read_1', ../fm_index_hls.cpp:30) on port 'gmem_idx' (../fm_index_hls.cpp:30) [47]  (7.300 ns)
+
+ <State 12>: 1.961ns
+The critical path consists of the following:
+	'phi' operation 24 bit ('phi_ln30', ../fm_index_hls.cpp:30) with incoming values : ('trunc_ln30', ../fm_index_hls.cpp:30) [51]  (0.000 ns)
+	'lshr' operation 56 bit ('lshr_ln30', ../fm_index_hls.cpp:30) [58]  (1.512 ns)
+	'select' operation 32 bit ('local_count', ../fm_index_hls.cpp:30) [67]  (0.449 ns)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+	State 4
+	State 5
+	State 6
+	State 7
+	State 8
+	State 9
+	State 10
+	State 11
+	State 12
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

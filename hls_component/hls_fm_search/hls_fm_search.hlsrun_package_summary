@@ -1,0 +1,157 @@
+<ENTRY>
+{
+ "thisFile": "C:/Users\\Nathan\\Documents\\SANDS\\hls_component\\hls_fm_search\\hls_fm_search.hlsrun_package_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "04/08/26 23:51:03",
+ "timestampMillis": "1775713863151",
+ "buildStep": {
+  "cmdId": "08443121-bed5-4599-b215-a8ced0a9a49d",
+  "name": "vitis-run",
+  "logFile": "C:/Users\\Nathan\\Documents\\SANDS\\hls_component\\hls_fm_search\\logs\\hls_fm_search.steps.log",
+  "commandLine": "E:/Xilinx/2025.1/Vitis/bin/unwrapped/win64.o/vitis-run.exe  --mode hls --package --config C:\\Users\\Nathan\\Documents\\SANDS\\hls_component\\hls_config.cfg --work_dir hls_fm_search ",
+  "args": [
+   "--mode",
+   "hls",
+   "--package",
+   "--config",
+   "C:\\Users\\Nathan\\Documents\\SANDS\\hls_component\\hls_config.cfg",
+   "--work_dir",
+   "hls_fm_search"
+  ],
+  "iniFiles": [],
+  "cwd": "C:\\Users\\Nathan\\Documents\\SANDS\\hls_component"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "04/08/26 23:51:03",
+ "timestampMillis": "1775713863151",
+ "status": {
+  "cmdId": "08443121-bed5-4599-b215-a8ced0a9a49d",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "04/08/26 23:51:05",
+ "timestampMillis": "1775713865983",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_IP",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "hls_fm_search",
+     "file": "C:/Users\\Nathan\\Documents\\SANDS\\fm_index_ip.zip",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "C:/Users\\Nathan\\Documents\\SANDS\\fm_index_hls.cpp",
+     "C:/Users\\Nathan\\Documents\\SANDS\\fm_index_hls.h"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2025.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "04/08/26 23:51:05",
+ "timestampMillis": "1775713865984",
+ "buildStep": {
+  "cmdId": "0850c15a-17df-4f83-8dfa-ce512d2dcbfe",
+  "name": "",
+  "logFile": "C:/Users\\Nathan\\Documents\\SANDS\\hls_component\\hls_fm_search\\hls\\hls.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "C:\\Users\\Nathan\\Documents\\SANDS\\hls_component"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "04/08/26 23:51:05",
+ "timestampMillis": "1775713865985",
+ "status": {
+  "cmdId": "0850c15a-17df-4f83-8dfa-ce512d2dcbfe",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "04/08/26 23:51:14",
+ "timestampMillis": "1775713874736",
+ "status": {
+  "cmdId": "0850c15a-17df-4f83-8dfa-ce512d2dcbfe",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "04/08/26 23:51:14",
+ "timestampMillis": "1775713874814",
+ "status": {
+  "cmdId": "08443121-bed5-4599-b215-a8ced0a9a49d",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "04/08/26 23:51:14",
+ "timestampMillis": "1775713874815",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "04/08/26 23:51:14",
+ "timestampMillis": "1775713874815",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

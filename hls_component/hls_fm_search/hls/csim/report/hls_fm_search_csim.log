@@ -1,0 +1,15 @@
+INFO: [SIM 2] *************** CSIM start ***************
+INFO: [SIM 4] CSIM will launch CLANG as the compiler.
+   Compiling ../../../../../fm_index_hls.cpp in debug mode
+   Generating csim.exe
+====================================
+Reference: ATGCATGC
+Pattern:   ATG
+Running HLS C-Simulation...
+====================================
+Matches found (diff): 2
+Match block starts at SA index (low): 1
+====================================
+>> TEST PASSED!
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************

@@ -1,0 +1,10 @@
+<pragmas>
+<pragma file="../fm_index_hls.cpp" line="52" pragmaType="pipeline" parentfunction="hls_fm_search" off="0" ii="3" rewind="0" style=""/>
+<pragma file="../fm_index_hls.cpp" line="44" pragmaType="pipeline" parentfunction="hls_fm_search" off="0" ii="1" rewind="0" style=""/>
+<pragma file="../fm_index_hls.cpp" line="29" pragmaType="pipeline" parentfunction="hls_fm_search" off="0" ii="1" rewind="0" style=""/>
+<pragma file="../fm_index_hls.cpp" line="19" pragmaType="interface" parentfunction="hls_fm_search" mode="m_axi" port="idx_data" bundle="gmem_idx" offset="" name="" depth="1" num_read_outstanding="-1" num_write_outstanding="-1" max_burst_read_length="-1" max_burst_write_length="-1" latency="-1" max_widen_bitwidth="-1" channel=""/>
+<pragma file="../fm_index_hls.cpp" line="20" pragmaType="interface" parentfunction="hls_fm_search" mode="m_axi" port="pattern" bundle="gmem_pat" offset="" name="" depth="128" num_read_outstanding="-1" num_write_outstanding="-1" max_burst_read_length="-1" max_burst_write_length="-1" latency="-1" max_widen_bitwidth="-1" channel=""/>
+<pragma file="../fm_index_hls.cpp" line="22" pragmaType="interface" parentfunction="hls_fm_search" mode="s_axilite" port="pattern_len" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="../fm_index_hls.cpp" line="23" pragmaType="interface" parentfunction="hls_fm_search" mode="s_axilite" port="" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="../fm_index_hls.cpp" line="26" pragmaType="array_partition" parentfunction="hls_fm_search" dim="1" factor="0" mode="complete" dynamic="0" variable="local_count"/>
+</pragmas>

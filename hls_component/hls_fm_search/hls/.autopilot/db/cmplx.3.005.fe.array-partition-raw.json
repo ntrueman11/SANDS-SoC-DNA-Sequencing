@@ -1,0 +1,21 @@
+{
+  "0": {
+    "basicblocks": 24,
+    "calls": "",
+    "control_depth": 5,
+    "def_use_depth": 8,
+    "file": "fm_index_hls.cpp",
+    "fileloc": 14,
+    "instructions": 106,
+    "loads": {
+      "L": 6,
+      "T": 5
+    },
+    "memory_accesses": 17,
+    "name": "hls_fm_search",
+    "stores": {
+      "L": 6
+    },
+    "total_instructions": 106
+  }
+}

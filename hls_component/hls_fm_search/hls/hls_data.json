@@ -1,0 +1,1395 @@
+{
+  "Top": "hls_fm_search",
+  "RtlTop": "hls_fm_search",
+  "RtlPrefix": "",
+  "RtlSubPrefix": "hls_fm_search_",
+  "SourceLanguage": "cpp",
+  "HostMachineBits": "64",
+  "FunctionProtocol": "ap_ctrl_hs",
+  "ResetStyle": "control",
+  "Target": {
+    "Family": "zynquplus",
+    "Device": "xczu9eg",
+    "Package": "-ffvb1156",
+    "Speed": "-2-e",
+    "Triple": "fpga64-xilinx-none"
+  },
+  "Args": {
+    "idx_data": {
+      "index": "0",
+      "direction": "in",
+      "srcType": " const *",
+      "srcSize": "3705032896",
+      "hwRefs": [
+        {
+          "type": "interface",
+          "interface": "m_axi_gmem_idx",
+          "name": "",
+          "usage": "data",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "idx_data_1",
+          "usage": "address",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "idx_data_2",
+          "usage": "address",
+          "direction": "in"
+        }
+      ]
+    },
+    "pattern": {
+      "index": "1",
+      "direction": "in",
+      "srcType": "char const *",
+      "srcSize": "8",
+      "hwRefs": [
+        {
+          "type": "interface",
+          "interface": "m_axi_gmem_pat",
+          "name": "",
+          "usage": "data",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "pattern_1",
+          "usage": "address",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "pattern_2",
+          "usage": "address",
+          "direction": "in"
+        }
+      ]
+    },
+    "pattern_len": {
+      "index": "2",
+      "direction": "in",
+      "srcType": "unsigned int",
+      "srcSize": "32",
+      "hwRefs": [{
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "pattern_len",
+          "usage": "data",
+          "direction": "in"
+        }]
+    }
+  },
+  "ReturnValue": {
+    "srcType": "long long unsigned int",
+    "srcSize": "64",
+    "hwRefs": [
+      {
+        "type": "register",
+        "interface": "s_axi_control",
+        "name": "ap_return_1",
+        "usage": "data",
+        "direction": "out"
+      },
+      {
+        "type": "register",
+        "interface": "s_axi_control",
+        "name": "ap_return_2",
+        "usage": "data",
+        "direction": "out"
+      }
+    ]
+  },
+  "HlsSolution": {
+    "FlowTarget": "vivado",
+    "ConfigTcl": [
+      "config_export -description {fm index IP generated from HLS}",
+      "config_export -display_name=fm_index_ip",
+      "config_export -library=hld",
+      "config_export -version=2.0",
+      "config_export -output=C:\/Users\/Nathan\/Documents\/SANDS\/fm_index_ip.zip",
+      "config_export -format=ip_catalog",
+      "config_export -flow=none"
+    ],
+    "ProfileOption": "0",
+    "ProfileType": "none",
+    "KernelName": "hls_fm_search"
+  },
+  "ClockInfo": {
+    "ClockName": "ap_clk",
+    "ClockPeriod": "10",
+    "Uncertainty": "2.7",
+    "IsCombinational": "0",
+    "II": "undef",
+    "Latency": "undef"
+  },
+  "Xdc": {"OocClocks": ["create_clock -name ap_clk -period 10.000 [get_ports ap_clk]"]},
+  "Ipx": {
+    "Vendor": "xilinx.com",
+    "Library": "hld",
+    "Name": "hls_fm_search",
+    "Version": "2.0",
+    "DisplayName": "fm_index_ip",
+    "Revision": "2114557251",
+    "Description": "fm index IP generated from HLS",
+    "Taxonomy": "\/VITIS_HLS_IP",
+    "AutoFamilySupport": "",
+    "ZipFile": "xilinx_com_hld_hls_fm_search_2_0.zip"
+  },
+  "Files": {
+    "CSource": [
+      "..\/..\/..\/fm_index_hls.cpp",
+      "..\/..\/..\/fm_index_hls.h"
+    ],
+    "TestBench": ["..\/..\/..\/fm_index_tb.cpp"],
+    "Vhdl": [
+      "impl\/vhdl\/hls_fm_search_control_s_axi.vhd",
+      "impl\/vhdl\/hls_fm_search_flow_control_loop_pipe_sequential_init.vhd",
+      "impl\/vhdl\/hls_fm_search_gmem_idx_m_axi.vhd",
+      "impl\/vhdl\/hls_fm_search_gmem_pat_m_axi.vhd",
+      "impl\/vhdl\/hls_fm_search_hls_fm_search_Pipeline_INIT_COUNT_LOOP.vhd",
+      "impl\/vhdl\/hls_fm_search_hls_fm_search_Pipeline_INIT_PAT_LOOP.vhd",
+      "impl\/vhdl\/hls_fm_search_hls_fm_search_Pipeline_SEARCH_LOOP.vhd",
+      "impl\/vhdl\/hls_fm_search_local_pattern_RAM_AUTO_1R1W.vhd",
+      "impl\/vhdl\/hls_fm_search_sparsemux_11_3_32_1_1.vhd",
+      "impl\/vhdl\/hls_fm_search.vhd"
+    ],
+    "Verilog": [
+      "impl\/verilog\/hls_fm_search_control_s_axi.v",
+      "impl\/verilog\/hls_fm_search_flow_control_loop_pipe_sequential_init.v",
+      "impl\/verilog\/hls_fm_search_gmem_idx_m_axi.v",
+      "impl\/verilog\/hls_fm_search_gmem_pat_m_axi.v",
+      "impl\/verilog\/hls_fm_search_hls_fm_search_Pipeline_INIT_COUNT_LOOP.v",
+      "impl\/verilog\/hls_fm_search_hls_fm_search_Pipeline_INIT_PAT_LOOP.v",
+      "impl\/verilog\/hls_fm_search_hls_fm_search_Pipeline_SEARCH_LOOP.v",
+      "impl\/verilog\/hls_fm_search_local_pattern_RAM_AUTO_1R1W.v",
+      "impl\/verilog\/hls_fm_search_sparsemux_11_3_32_1_1.v",
+      "impl\/verilog\/hls_fm_search.v"
+    ],
+    "SwDriver": [
+      "impl\/misc\/drivers\/hls_fm_search_v2_0\/data\/hls_fm_search.mdd",
+      "impl\/misc\/drivers\/hls_fm_search_v2_0\/data\/hls_fm_search.tcl",
+      "impl\/misc\/drivers\/hls_fm_search_v2_0\/data\/hls_fm_search.yaml",
+      "impl\/misc\/drivers\/hls_fm_search_v2_0\/src\/CMakeLists.txt",
+      "impl\/misc\/drivers\/hls_fm_search_v2_0\/src\/Makefile",
+      "impl\/misc\/drivers\/hls_fm_search_v2_0\/src\/xhls_fm_search.c",
+      "impl\/misc\/drivers\/hls_fm_search_v2_0\/src\/xhls_fm_search.h",
+      "impl\/misc\/drivers\/hls_fm_search_v2_0\/src\/xhls_fm_search_hw.h",
+      "impl\/misc\/drivers\/hls_fm_search_v2_0\/src\/xhls_fm_search_linux.c",
+      "impl\/misc\/drivers\/hls_fm_search_v2_0\/src\/xhls_fm_search_sinit.c"
+    ],
+    "IpMisc": ["impl\/misc\/logo.png"],
+    "CsynthXml": "syn\/report\/csynth.xml",
+    "DebugDir": ".debug",
+    "KernelXml": ".autopilot\/db\/kernel.internal.xml",
+    "Xo": "",
+    "XoHlsDir": "",
+    "ProtoInst": [".debug\/hls_fm_search.protoinst"]
+  },
+  "SubcoreInfo": {
+    "HasXpmMemory": false,
+    "HasClockedDsp": false,
+    "Ip": [
+      
+    ]
+  },
+  "Interfaces": {
+    "s_axi_control": {
+      "type": "axi4lite",
+      "busTypeName": "aximm",
+      "mode": "slave",
+      "dataWidth": "32",
+      "addrWidth": "6",
+      "portPrefix": "s_axi_control_",
+      "paramPrefix": "C_S_AXI_CONTROL_",
+      "offsetMasterName": "m_axi_gmem_pat",
+      "ports": [
+        "s_axi_control_ARADDR",
+        "s_axi_control_ARREADY",
+        "s_axi_control_ARVALID",
+        "s_axi_control_AWADDR",
+        "s_axi_control_AWREADY",
+        "s_axi_control_AWVALID",
+        "s_axi_control_BREADY",
+        "s_axi_control_BRESP",
+        "s_axi_control_BVALID",
+        "s_axi_control_RDATA",
+        "s_axi_control_RREADY",
+        "s_axi_control_RRESP",
+        "s_axi_control_RVALID",
+        "s_axi_control_WDATA",
+        "s_axi_control_WREADY",
+        "s_axi_control_WSTRB",
+        "s_axi_control_WVALID"
+      ],
+      "registers": [
+        {
+          "offset": "0x00",
+          "name": "CTRL",
+          "access": "RW",
+          "description": "Control signals",
+          "range": "32",
+          "fields": [
+            {
+              "offset": "0",
+              "width": "1",
+              "name": "AP_START",
+              "access": "RW",
+              "description": "Control signal Register for 'ap_start'."
+            },
+            {
+              "offset": "1",
+              "width": "1",
+              "name": "AP_DONE",
+              "access": "R",
+              "description": "Control signal Register for 'ap_done'."
+            },
+            {
+              "offset": "2",
+              "width": "1",
+              "name": "AP_IDLE",
+              "access": "R",
+              "description": "Control signal Register for 'ap_idle'."
+            },
+            {
+              "offset": "3",
+              "width": "1",
+              "name": "AP_READY",
+              "access": "R",
+              "description": "Control signal Register for 'ap_ready'."
+            },
+            {
+              "offset": "4",
+              "width": "3",
+              "name": "RESERVED_1",
+              "access": "R",
+              "description": "Reserved.  0s on read."
+            },
+            {
+              "offset": "7",
+              "width": "1",
+              "name": "AUTO_RESTART",
+              "access": "RW",
+              "description": "Control signal Register for 'auto_restart'."
+            },
+            {
+              "offset": "8",
+              "width": "1",
+              "name": "RESERVED_2",
+              "access": "R",
+              "description": "Reserved.  0s on read."
+            },
+            {
+              "offset": "9",
+              "width": "1",
+              "name": "INTERRUPT",
+              "access": "R",
+              "description": "Control signal Register for 'interrupt'."
+            },
+            {
+              "offset": "10",
+              "width": "22",
+              "name": "RESERVED_3",
+              "access": "R",
+              "description": "Reserved.  0s on read."
+            }
+          ]
+        },
+        {
+          "offset": "0x04",
+          "name": "GIER",
+          "access": "RW",
+          "description": "Global Interrupt Enable Register",
+          "range": "32",
+          "fields": [
+            {
+              "offset": "0",
+              "width": "1",
+              "name": "Enable",
+              "access": "RW",
+              "description": "Master enable for the device interrupt output to the system interrupt controller: 0 = Disabled, 1 = Enabled"
+            },
+            {
+              "offset": "1",
+              "width": "31",
+              "name": "RESERVED",
+              "access": "R",
+              "description": "Reserved.  0s on read."
+            }
+          ]
+        },
+        {
+          "offset": "0x08",
+          "name": "IP_IER",
+          "access": "RW",
+          "description": "IP Interrupt Enable Register",
+          "range": "32",
+          "fields": [
+            {
+              "offset": "0",
+              "width": "1",
+              "name": "CHAN0_INT_EN",
+              "access": "RW",
+              "description": "Enable Channel 0 (ap_done) Interrupt.  0 = Disabled, 1 = Enabled."
+            },
+            {
+              "offset": "1",
+              "width": "1",
+              "name": "CHAN1_INT_EN",
+              "access": "RW",
+              "description": "Enable Channel 1 (ap_ready) Interrupt.  0 = Disabled, 1 = Enabled."
+            },
+            {
+              "offset": "2",
+              "width": "30",
+              "name": "RESERVED_0",
+              "access": "R",
+              "description": "Reserved.  0s on read."
+            }
+          ]
+        },
+        {
+          "offset": "0x0c",
+          "name": "IP_ISR",
+          "access": "RW",
+          "description": "IP Interrupt Status Register",
+          "range": "32",
+          "fields": [
+            {
+              "offset": "0",
+              "width": "1",
+              "name": "CHAN0_INT_ST",
+              "access": "RTOW",
+              "description": "Channel 0 (ap_done) Interrupt Status. 0 = No Channel 0 interrupt, 1 = Channel 0 interrupt."
+            },
+            {
+              "offset": "1",
+              "width": "1",
+              "name": "CHAN1_INT_ST",
+              "access": "RTOW",
+              "description": "Channel 1 (ap_ready) Interrupt Status. 0 = No Channel 1 interrupt, 1 = Channel 1 interrupt."
+            },
+            {
+              "offset": "2",
+              "width": "30",
+              "name": "RESERVED_0",
+              "access": "R",
+              "description": "Reserved.  0s on read."
+            }
+          ]
+        },
+        {
+          "offset": "0x10",
+          "name": "ap_return_1",
+          "access": "R",
+          "description": "Data signal of ap_return",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "ap_return",
+              "access": "R",
+              "description": "Bit 31 to 0 of ap_return"
+            }]
+        },
+        {
+          "offset": "0x14",
+          "name": "ap_return_2",
+          "access": "R",
+          "description": "Data signal of ap_return",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "ap_return",
+              "access": "R",
+              "description": "Bit 63 to 32 of ap_return"
+            }]
+        },
+        {
+          "offset": "0x1c",
+          "name": "idx_data_1",
+          "access": "W",
+          "description": "Data signal of idx_data",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "idx_data",
+              "access": "W",
+              "description": "Bit 31 to 0 of idx_data"
+            }]
+        },
+        {
+          "offset": "0x20",
+          "name": "idx_data_2",
+          "access": "W",
+          "description": "Data signal of idx_data",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "idx_data",
+              "access": "W",
+              "description": "Bit 63 to 32 of idx_data"
+            }]
+        },
+        {
+          "offset": "0x28",
+          "name": "pattern_1",
+          "access": "W",
+          "description": "Data signal of pattern",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "pattern",
+              "access": "W",
+              "description": "Bit 31 to 0 of pattern"
+            }]
+        },
+        {
+          "offset": "0x2c",
+          "name": "pattern_2",
+          "access": "W",
+          "description": "Data signal of pattern",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "pattern",
+              "access": "W",
+              "description": "Bit 63 to 32 of pattern"
+            }]
+        },
+        {
+          "offset": "0x34",
+          "name": "pattern_len",
+          "access": "W",
+          "description": "Data signal of pattern_len",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "pattern_len",
+              "access": "W",
+              "description": "Bit 31 to 0 of pattern_len"
+            }]
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_type": "pragma interface",
+          "mode": "s_axilite",
+          "register_option": "0",
+          "offset": "28",
+          "argName": "idx_data"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "s_axilite",
+          "register_option": "0",
+          "offset": "40",
+          "argName": "pattern"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "s_axilite",
+          "register_option": "0",
+          "offset": "52",
+          "argName": "pattern_len"
+        }
+      ]
+    },
+    "ap_clk": {
+      "type": "clock",
+      "busTypeName": "clock",
+      "mode": "slave",
+      "busParams": {
+        "ASSOCIATED_BUSIF": "s_axi_control:m_axi_gmem_idx:m_axi_gmem_pat",
+        "ASSOCIATED_RESET": "ap_rst_n"
+      },
+      "portMap": {"ap_clk": "CLK"},
+      "ports": ["ap_clk"]
+    },
+    "ap_rst_n": {
+      "type": "reset",
+      "busTypeName": "reset",
+      "mode": "slave",
+      "busParams": {"POLARITY": "ACTIVE_LOW"},
+      "portMap": {"ap_rst_n": "RST"},
+      "ports": ["ap_rst_n"]
+    },
+    "interrupt": {
+      "type": "interrupt",
+      "busTypeName": "interrupt",
+      "mode": "master",
+      "dataWidth": "1",
+      "busParams": {"SENSITIVITY": "LEVEL_HIGH"},
+      "portMap": {"interrupt": "INTERRUPT"},
+      "ports": ["interrupt"]
+    },
+    "m_axi_gmem_idx": {
+      "type": "axi4full",
+      "busTypeName": "aximm",
+      "mode": "master",
+      "dataWidth": "32",
+      "addrWidth": "64",
+      "portPrefix": "m_axi_gmem_idx_",
+      "paramPrefix": "C_M_AXI_GMEM_IDX_",
+      "offsetSlaveName": "s_axi_control",
+      "preferredUsageValue": "MEMORY",
+      "busParams": {
+        "NUM_READ_OUTSTANDING": "16",
+        "NUM_WRITE_OUTSTANDING": "16",
+        "MAX_READ_BURST_LENGTH": "16",
+        "MAX_WRITE_BURST_LENGTH": "16",
+        "MAX_BURST_LENGTH": "256",
+        "PROTOCOL": "AXI4",
+        "READ_WRITE_MODE": "READ_ONLY",
+        "HAS_BURST": "0",
+        "SUPPORTS_NARROW_BURST": "0"
+      },
+      "ports": [
+        "m_axi_gmem_idx_ARADDR",
+        "m_axi_gmem_idx_ARBURST",
+        "m_axi_gmem_idx_ARCACHE",
+        "m_axi_gmem_idx_ARID",
+        "m_axi_gmem_idx_ARLEN",
+        "m_axi_gmem_idx_ARLOCK",
+        "m_axi_gmem_idx_ARPROT",
+        "m_axi_gmem_idx_ARQOS",
+        "m_axi_gmem_idx_ARREADY",
+        "m_axi_gmem_idx_ARREGION",
+        "m_axi_gmem_idx_ARSIZE",
+        "m_axi_gmem_idx_ARUSER",
+        "m_axi_gmem_idx_ARVALID",
+        "m_axi_gmem_idx_AWADDR",
+        "m_axi_gmem_idx_AWBURST",
+        "m_axi_gmem_idx_AWCACHE",
+        "m_axi_gmem_idx_AWID",
+        "m_axi_gmem_idx_AWLEN",
+        "m_axi_gmem_idx_AWLOCK",
+        "m_axi_gmem_idx_AWPROT",
+        "m_axi_gmem_idx_AWQOS",
+        "m_axi_gmem_idx_AWREADY",
+        "m_axi_gmem_idx_AWREGION",
+        "m_axi_gmem_idx_AWSIZE",
+        "m_axi_gmem_idx_AWUSER",
+        "m_axi_gmem_idx_AWVALID",
+        "m_axi_gmem_idx_BID",
+        "m_axi_gmem_idx_BREADY",
+        "m_axi_gmem_idx_BRESP",
+        "m_axi_gmem_idx_BUSER",
+        "m_axi_gmem_idx_BVALID",
+        "m_axi_gmem_idx_RDATA",
+        "m_axi_gmem_idx_RID",
+        "m_axi_gmem_idx_RLAST",
+        "m_axi_gmem_idx_RREADY",
+        "m_axi_gmem_idx_RRESP",
+        "m_axi_gmem_idx_RUSER",
+        "m_axi_gmem_idx_RVALID",
+        "m_axi_gmem_idx_WDATA",
+        "m_axi_gmem_idx_WID",
+        "m_axi_gmem_idx_WLAST",
+        "m_axi_gmem_idx_WREADY",
+        "m_axi_gmem_idx_WSTRB",
+        "m_axi_gmem_idx_WUSER",
+        "m_axi_gmem_idx_WVALID"
+      ],
+      "constraints": [
+        {
+          "constraint_type": "pragma interface",
+          "mode": "m_axi",
+          "register_option": "0",
+          "offset": "slave",
+          "latency": "0",
+          "num_read_outstanding": "16",
+          "num_write_outstanding": "16",
+          "max_read_burst_length": "16",
+          "max_write_burst_length": "16",
+          "max_widen_bitwidth": "0",
+          "channel_id": "0",
+          "argName": "idx_data"
+        },
+        {
+          "constraint_type": "bitwidth",
+          "orig_bitwidth": "3705032896",
+          "final_bitwidth": "32",
+          "argName": "idx_data"
+        }
+      ]
+    },
+    "m_axi_gmem_pat": {
+      "type": "axi4full",
+      "busTypeName": "aximm",
+      "mode": "master",
+      "dataWidth": "32",
+      "addrWidth": "64",
+      "portPrefix": "m_axi_gmem_pat_",
+      "paramPrefix": "C_M_AXI_GMEM_PAT_",
+      "offsetSlaveName": "s_axi_control",
+      "preferredUsageValue": "MEMORY",
+      "busParams": {
+        "NUM_READ_OUTSTANDING": "16",
+        "NUM_WRITE_OUTSTANDING": "16",
+        "MAX_READ_BURST_LENGTH": "16",
+        "MAX_WRITE_BURST_LENGTH": "16",
+        "MAX_BURST_LENGTH": "256",
+        "PROTOCOL": "AXI4",
+        "READ_WRITE_MODE": "READ_ONLY",
+        "HAS_BURST": "0",
+        "SUPPORTS_NARROW_BURST": "0"
+      },
+      "ports": [
+        "m_axi_gmem_pat_ARADDR",
+        "m_axi_gmem_pat_ARBURST",
+        "m_axi_gmem_pat_ARCACHE",
+        "m_axi_gmem_pat_ARID",
+        "m_axi_gmem_pat_ARLEN",
+        "m_axi_gmem_pat_ARLOCK",
+        "m_axi_gmem_pat_ARPROT",
+        "m_axi_gmem_pat_ARQOS",
+        "m_axi_gmem_pat_ARREADY",
+        "m_axi_gmem_pat_ARREGION",
+        "m_axi_gmem_pat_ARSIZE",
+        "m_axi_gmem_pat_ARUSER",
+        "m_axi_gmem_pat_ARVALID",
+        "m_axi_gmem_pat_AWADDR",
+        "m_axi_gmem_pat_AWBURST",
+        "m_axi_gmem_pat_AWCACHE",
+        "m_axi_gmem_pat_AWID",
+        "m_axi_gmem_pat_AWLEN",
+        "m_axi_gmem_pat_AWLOCK",
+        "m_axi_gmem_pat_AWPROT",
+        "m_axi_gmem_pat_AWQOS",
+        "m_axi_gmem_pat_AWREADY",
+        "m_axi_gmem_pat_AWREGION",
+        "m_axi_gmem_pat_AWSIZE",
+        "m_axi_gmem_pat_AWUSER",
+        "m_axi_gmem_pat_AWVALID",
+        "m_axi_gmem_pat_BID",
+        "m_axi_gmem_pat_BREADY",
+        "m_axi_gmem_pat_BRESP",
+        "m_axi_gmem_pat_BUSER",
+        "m_axi_gmem_pat_BVALID",
+        "m_axi_gmem_pat_RDATA",
+        "m_axi_gmem_pat_RID",
+        "m_axi_gmem_pat_RLAST",
+        "m_axi_gmem_pat_RREADY",
+        "m_axi_gmem_pat_RRESP",
+        "m_axi_gmem_pat_RUSER",
+        "m_axi_gmem_pat_RVALID",
+        "m_axi_gmem_pat_WDATA",
+        "m_axi_gmem_pat_WID",
+        "m_axi_gmem_pat_WLAST",
+        "m_axi_gmem_pat_WREADY",
+        "m_axi_gmem_pat_WSTRB",
+        "m_axi_gmem_pat_WUSER",
+        "m_axi_gmem_pat_WVALID"
+      ],
+      "constraints": [
+        {
+          "constraint_type": "pragma interface",
+          "mode": "m_axi",
+          "register_option": "0",
+          "offset": "slave",
+          "latency": "0",
+          "num_read_outstanding": "16",
+          "num_write_outstanding": "16",
+          "max_read_burst_length": "16",
+          "max_write_burst_length": "16",
+          "max_widen_bitwidth": "0",
+          "channel_id": "0",
+          "argName": "pattern"
+        },
+        {
+          "constraint_type": "bitwidth",
+          "orig_bitwidth": "8",
+          "final_bitwidth": "8",
+          "argName": "pattern"
+        }
+      ]
+    }
+  },
+  "RtlPorts": {
+    "s_axi_control_AWVALID": {
+      "dir": "in",
+      "width": "1"
+    },
+    "s_axi_control_AWREADY": {
+      "dir": "out",
+      "width": "1"
+    },
+    "s_axi_control_AWADDR": {
+      "dir": "in",
+      "width": "6"
+    },
+    "s_axi_control_WVALID": {
+      "dir": "in",
+      "width": "1"
+    },
+    "s_axi_control_WREADY": {
+      "dir": "out",
+      "width": "1"
+    },
+    "s_axi_control_WDATA": {
+      "dir": "in",
+      "width": "32"
+    },
+    "s_axi_control_WSTRB": {
+      "dir": "in",
+      "width": "4"
+    },
+    "s_axi_control_ARVALID": {
+      "dir": "in",
+      "width": "1"
+    },
+    "s_axi_control_ARREADY": {
+      "dir": "out",
+      "width": "1"
+    },
+    "s_axi_control_ARADDR": {
+      "dir": "in",
+      "width": "6"
+    },
+    "s_axi_control_RVALID": {
+      "dir": "out",
+      "width": "1"
+    },
+    "s_axi_control_RREADY": {
+      "dir": "in",
+      "width": "1"
+    },
+    "s_axi_control_RDATA": {
+      "dir": "out",
+      "width": "32"
+    },
+    "s_axi_control_RRESP": {
+      "dir": "out",
+      "width": "2"
+    },
+    "s_axi_control_BVALID": {
+      "dir": "out",
+      "width": "1"
+    },
+    "s_axi_control_BREADY": {
+      "dir": "in",
+      "width": "1"
+    },
+    "s_axi_control_BRESP": {
+      "dir": "out",
+      "width": "2"
+    },
+    "ap_clk": {
+      "dir": "in",
+      "width": "1"
+    },
+    "ap_rst_n": {
+      "dir": "in",
+      "width": "1"
+    },
+    "interrupt": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_gmem_idx_AWVALID": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_gmem_idx_AWREADY": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_gmem_idx_AWADDR": {
+      "dir": "out",
+      "width": "64"
+    },
+    "m_axi_gmem_idx_AWID": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_gmem_idx_AWLEN": {
+      "dir": "out",
+      "width": "8"
+    },
+    "m_axi_gmem_idx_AWSIZE": {
+      "dir": "out",
+      "width": "3"
+    },
+    "m_axi_gmem_idx_AWBURST": {
+      "dir": "out",
+      "width": "2"
+    },
+    "m_axi_gmem_idx_AWLOCK": {
+      "dir": "out",
+      "width": "2"
+    },
+    "m_axi_gmem_idx_AWCACHE": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_gmem_idx_AWPROT": {
+      "dir": "out",
+      "width": "3"
+    },
+    "m_axi_gmem_idx_AWQOS": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_gmem_idx_AWREGION": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_gmem_idx_AWUSER": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_gmem_idx_WVALID": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_gmem_idx_WREADY": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_gmem_idx_WDATA": {
+      "dir": "out",
+      "width": "32"
+    },
+    "m_axi_gmem_idx_WSTRB": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_gmem_idx_WLAST": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_gmem_idx_WID": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_gmem_idx_WUSER": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_gmem_idx_ARVALID": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_gmem_idx_ARREADY": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_gmem_idx_ARADDR": {
+      "dir": "out",
+      "width": "64"
+    },
+    "m_axi_gmem_idx_ARID": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_gmem_idx_ARLEN": {
+      "dir": "out",
+      "width": "8"
+    },
+    "m_axi_gmem_idx_ARSIZE": {
+      "dir": "out",
+      "width": "3"
+    },
+    "m_axi_gmem_idx_ARBURST": {
+      "dir": "out",
+      "width": "2"
+    },
+    "m_axi_gmem_idx_ARLOCK": {
+      "dir": "out",
+      "width": "2"
+    },
+    "m_axi_gmem_idx_ARCACHE": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_gmem_idx_ARPROT": {
+      "dir": "out",
+      "width": "3"
+    },
+    "m_axi_gmem_idx_ARQOS": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_gmem_idx_ARREGION": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_gmem_idx_ARUSER": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_gmem_idx_RVALID": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_gmem_idx_RREADY": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_gmem_idx_RDATA": {
+      "dir": "in",
+      "width": "32"
+    },
+    "m_axi_gmem_idx_RLAST": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_gmem_idx_RID": {
+      "dir": "in",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_gmem_idx_RUSER": {
+      "dir": "in",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_gmem_idx_RRESP": {
+      "dir": "in",
+      "width": "2"
+    },
+    "m_axi_gmem_idx_BVALID": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_gmem_idx_BREADY": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_gmem_idx_BRESP": {
+      "dir": "in",
+      "width": "2"
+    },
+    "m_axi_gmem_idx_BID": {
+      "dir": "in",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_gmem_idx_BUSER": {
+      "dir": "in",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_gmem_pat_AWVALID": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_gmem_pat_AWREADY": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_gmem_pat_AWADDR": {
+      "dir": "out",
+      "width": "64"
+    },
+    "m_axi_gmem_pat_AWID": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_gmem_pat_AWLEN": {
+      "dir": "out",
+      "width": "8"
+    },
+    "m_axi_gmem_pat_AWSIZE": {
+      "dir": "out",
+      "width": "3"
+    },
+    "m_axi_gmem_pat_AWBURST": {
+      "dir": "out",
+      "width": "2"
+    },
+    "m_axi_gmem_pat_AWLOCK": {
+      "dir": "out",
+      "width": "2"
+    },
+    "m_axi_gmem_pat_AWCACHE": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_gmem_pat_AWPROT": {
+      "dir": "out",
+      "width": "3"
+    },
+    "m_axi_gmem_pat_AWQOS": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_gmem_pat_AWREGION": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_gmem_pat_AWUSER": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_gmem_pat_WVALID": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_gmem_pat_WREADY": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_gmem_pat_WDATA": {
+      "dir": "out",
+      "width": "32"
+    },
+    "m_axi_gmem_pat_WSTRB": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_gmem_pat_WLAST": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_gmem_pat_WID": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_gmem_pat_WUSER": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_gmem_pat_ARVALID": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_gmem_pat_ARREADY": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_gmem_pat_ARADDR": {
+      "dir": "out",
+      "width": "64"
+    },
+    "m_axi_gmem_pat_ARID": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_gmem_pat_ARLEN": {
+      "dir": "out",
+      "width": "8"
+    },
+    "m_axi_gmem_pat_ARSIZE": {
+      "dir": "out",
+      "width": "3"
+    },
+    "m_axi_gmem_pat_ARBURST": {
+      "dir": "out",
+      "width": "2"
+    },
+    "m_axi_gmem_pat_ARLOCK": {
+      "dir": "out",
+      "width": "2"
+    },
+    "m_axi_gmem_pat_ARCACHE": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_gmem_pat_ARPROT": {
+      "dir": "out",
+      "width": "3"
+    },
+    "m_axi_gmem_pat_ARQOS": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_gmem_pat_ARREGION": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_gmem_pat_ARUSER": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_gmem_pat_RVALID": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_gmem_pat_RREADY": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_gmem_pat_RDATA": {
+      "dir": "in",
+      "width": "32"
+    },
+    "m_axi_gmem_pat_RLAST": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_gmem_pat_RID": {
+      "dir": "in",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_gmem_pat_RUSER": {
+      "dir": "in",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_gmem_pat_RRESP": {
+      "dir": "in",
+      "width": "2"
+    },
+    "m_axi_gmem_pat_BVALID": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_gmem_pat_BREADY": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_gmem_pat_BRESP": {
+      "dir": "in",
+      "width": "2"
+    },
+    "m_axi_gmem_pat_BID": {
+      "dir": "in",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_gmem_pat_BUSER": {
+      "dir": "in",
+      "width": "1",
+      "isVector": "true"
+    }
+  },
+  "ModuleInfo": {
+    "Hierarchy": {
+      "ModuleName": "hls_fm_search",
+      "BindInstances": "local_pattern_U add_ln28_fu_259_p2 empty_fu_271_p2 p_cast25_fu_277_p3 icmp_ln49_fu_319_p2 select_ln49_fu_324_p3 lshr_ln49_fu_379_p2 high_fu_389_p2 i_fu_395_p2 empty_28_fu_408_p2 control_s_axi_U gmem_idx_m_axi_U gmem_pat_m_axi_U",
+      "Instances": [
+        {
+          "ModuleName": "hls_fm_search_Pipeline_INIT_COUNT_LOOP",
+          "InstanceName": "grp_hls_fm_search_Pipeline_INIT_COUNT_LOOP_fu_218",
+          "BindInstances": "empty_24_fu_201_p2 icmp_ln28_fu_215_p2 add_ln28_1_fu_221_p2 add_ln30_fu_239_p2 lshr_ln30_fu_296_p2 icmp_ln30_fu_305_p2 icmp_ln30_1_fu_310_p2 icmp_ln30_2_fu_315_p2 icmp_ln30_3_fu_320_p2 or_ln30_fu_325_p2 or_ln30_1_fu_331_p2 or_ln30_2_fu_337_p2 local_count_10_fu_343_p3 local_count_9_fu_351_p3 local_count_8_fu_359_p3 local_count_7_fu_367_p3 local_count_6_fu_375_p3"
+        },
+        {
+          "ModuleName": "hls_fm_search_Pipeline_INIT_PAT_LOOP",
+          "InstanceName": "grp_hls_fm_search_Pipeline_INIT_PAT_LOOP_fu_233",
+          "BindInstances": "icmp_ln43_fu_94_p2 add_ln43_fu_100_p2"
+        },
+        {
+          "ModuleName": "hls_fm_search_Pipeline_SEARCH_LOOP",
+          "InstanceName": "grp_hls_fm_search_Pipeline_SEARCH_LOOP_fu_242",
+          "BindInstances": "icmp_ln57_fu_317_p2 add_ln57_fu_348_p2 add_ln57_3_fu_377_p2 icmp_ln57_1_fu_402_p2 select_ln57_fu_408_p3 lshr_ln57_fu_552_p2 add_ln58_2_fu_470_p2 icmp_ln58_fu_515_p2 select_ln58_fu_520_p3 lshr_ln58_fu_591_p2 sparsemux_11_3_32_1_1_U15 low_3_fu_624_p2 icmp_ln63_fu_642_p2 add_ln51_fu_648_p2"
+        }
+      ]
+    },
+    "Info": {
+      "hls_fm_search_Pipeline_INIT_COUNT_LOOP": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "1",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      },
+      "hls_fm_search_Pipeline_INIT_PAT_LOOP": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "1",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      },
+      "hls_fm_search_Pipeline_SEARCH_LOOP": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "0",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      },
+      "hls_fm_search": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "0",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      }
+    },
+    "Metrics": {
+      "hls_fm_search_Pipeline_INIT_COUNT_LOOP": {
+        "Latency": {
+          "LatencyBest": "21",
+          "LatencyAvg": "21",
+          "LatencyWorst": "21",
+          "PipelineII": "12",
+          "PipelineDepth": "",
+          "PipelineType": "loop auto-rewind stp (delay=0 clock cycles(s))"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "7.300"
+        },
+        "Loops": [{
+            "Name": "INIT_COUNT_LOOP",
+            "TripCount": "5",
+            "Latency": "19",
+            "PipelineII": "2",
+            "PipelineDepth": "12"
+          }],
+        "Area": {
+          "FF": "536",
+          "AVAIL_FF": "548160",
+          "UTIL_FF": "~0",
+          "LUT": "638",
+          "AVAIL_LUT": "274080",
+          "UTIL_LUT": "~0",
+          "BRAM_18K": "0",
+          "AVAIL_BRAM": "1824",
+          "UTIL_BRAM": "0",
+          "DSP": "0",
+          "AVAIL_DSP": "2520",
+          "UTIL_DSP": "0",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0"
+        }
+      },
+      "hls_fm_search_Pipeline_INIT_PAT_LOOP": {
+        "Latency": {
+          "LatencyBest": "",
+          "LatencyAvg": "",
+          "LatencyWorst": "",
+          "PipelineII": "0",
+          "PipelineDepth": "",
+          "PipelineType": "loop auto-rewind stp (delay=0 clock cycles(s))"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "7.300"
+        },
+        "Loops": [{
+            "Name": "INIT_PAT_LOOP",
+            "TripCount": "",
+            "Latency": "",
+            "PipelineII": "1",
+            "PipelineDepth": "3"
+          }],
+        "Area": {
+          "FF": "38",
+          "AVAIL_FF": "548160",
+          "UTIL_FF": "~0",
+          "LUT": "103",
+          "AVAIL_LUT": "274080",
+          "UTIL_LUT": "~0",
+          "BRAM_18K": "0",
+          "AVAIL_BRAM": "1824",
+          "UTIL_BRAM": "0",
+          "DSP": "0",
+          "AVAIL_DSP": "2520",
+          "UTIL_DSP": "0",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0"
+        }
+      },
+      "hls_fm_search_Pipeline_SEARCH_LOOP": {
+        "Latency": {
+          "LatencyBest": "",
+          "LatencyAvg": "",
+          "LatencyWorst": "",
+          "PipelineII": "",
+          "PipelineDepth": "",
+          "PipelineType": "no"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "11.451"
+        },
+        "Loops": [{
+            "Name": "SEARCH_LOOP",
+            "TripCount": "",
+            "Latency": "",
+            "PipelineII": "13",
+            "PipelineDepth": "13"
+          }],
+        "Area": {
+          "FF": "335",
+          "AVAIL_FF": "548160",
+          "UTIL_FF": "~0",
+          "LUT": "1249",
+          "AVAIL_LUT": "274080",
+          "UTIL_LUT": "~0",
+          "BRAM_18K": "0",
+          "AVAIL_BRAM": "1824",
+          "UTIL_BRAM": "0",
+          "DSP": "0",
+          "AVAIL_DSP": "2520",
+          "UTIL_DSP": "0",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0"
+        }
+      },
+      "hls_fm_search": {
+        "Latency": {
+          "LatencyBest": "",
+          "LatencyAvg": "",
+          "LatencyWorst": "",
+          "PipelineII": "",
+          "PipelineDepth": "",
+          "PipelineType": "no"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "11.451"
+        },
+        "Area": {
+          "BRAM_18K": "5",
+          "AVAIL_BRAM": "1824",
+          "UTIL_BRAM": "~0",
+          "FF": "3198",
+          "AVAIL_FF": "548160",
+          "UTIL_FF": "~0",
+          "LUT": "4677",
+          "AVAIL_LUT": "274080",
+          "UTIL_LUT": "1",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0",
+          "DSP": "0",
+          "AVAIL_DSP": "2520",
+          "UTIL_DSP": "0"
+        }
+      }
+    }
+  },
+  "GenerateBdFiles": "0",
+  "GenData": {
+    "DataVersion": "0.2",
+    "Time": "2026-04-08 23:51:06 -0600",
+    "ToolName": "vitis_hls",
+    "ToolVersion": "2025.1"
+  }
+}

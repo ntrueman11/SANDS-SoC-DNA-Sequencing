@@ -1,0 +1,63 @@
+  **** HLS Build v2025.1 6135595
+INFO: [HLS 200-2005] Using work_dir C:/Users/Nathan/Documents/SANDS/hls_component/hls_fm_search 
+INFO: [HLS 200-2176] Writing Vitis IDE component file C:/Users/Nathan/Documents/SANDS/hls_component/hls_fm_search/vitis-comp.json
+INFO: [HLS 200-10] Creating and opening component 'C:/Users/Nathan/Documents/SANDS/hls_component/hls_fm_search'.
+INFO: [HLS 200-1611] Setting target device to 'xczu9eg-ffvb1156-2-e'
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2025.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-2174] Applying component config ini file C:/Users/Nathan/Documents/SANDS/hls_component/hls_config.cfg
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../fm_index_hls.cpp' from C:/Users/Nathan/Documents/SANDS/hls_component/hls_config.cfg(8)
+INFO: [HLS 200-10] Adding design file 'C:/Users/Nathan/Documents/SANDS/fm_index_hls.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../fm_index_hls.h' from C:/Users/Nathan/Documents/SANDS/hls_component/hls_config.cfg(9)
+INFO: [HLS 200-10] Adding design file 'C:/Users/Nathan/Documents/SANDS/fm_index_hls.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=../fm_index_tb.cpp' from C:/Users/Nathan/Documents/SANDS/hls_component/hls_config.cfg(10)
+INFO: [HLS 200-10] Adding test bench file 'C:/Users/Nathan/Documents/SANDS/fm_index_tb.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.top=hls_fm_search' from C:/Users/Nathan/Documents/SANDS/hls_component/hls_config.cfg(7)
+INFO: [HLS 200-1465] Applying config ini 'flow_target=vivado' from C:/Users/Nathan/Documents/SANDS/hls_component/hls_config.cfg(4)
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2025.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1465] Applying config ini 'part=xczu9eg-ffvb1156-2-e' from C:/Users/Nathan/Documents/SANDS/hls_component/hls_config.cfg(1)
+INFO: [HLS 200-1465] Applying config ini 'clock=10ns' from C:/Users/Nathan/Documents/SANDS/hls_component/hls_config.cfg(11)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+INFO: [HLS 200-1465] Applying config ini 'package.ip.description=fm index IP generated from HLS' from C:/Users/Nathan/Documents/SANDS/hls_component/hls_config.cfg(14)
+INFO: [HLS 200-1465] Applying config ini 'package.ip.display_name=fm_index_ip' from C:/Users/Nathan/Documents/SANDS/hls_component/hls_config.cfg(12)
+INFO: [HLS 200-1465] Applying config ini 'package.ip.library=hld' from C:/Users/Nathan/Documents/SANDS/hls_component/hls_config.cfg(13)
+INFO: [HLS 200-1465] Applying config ini 'package.ip.version=2.0' from C:/Users/Nathan/Documents/SANDS/hls_component/hls_config.cfg(16)
+INFO: [HLS 200-1465] Applying config ini 'package.output.file=C:\Users\Nathan\Documents\SANDS\fm_index_ip.zip' from C:/Users/Nathan/Documents/SANDS/hls_component/hls_config.cfg(15)
+INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from C:/Users/Nathan/Documents/SANDS/hls_component/hls_config.cfg(5)
+INFO: [HLS 200-2176] Writing Vitis IDE component file C:/Users/Nathan/Documents/SANDS/hls_component/hls_fm_search/vitis-comp.json
+INFO: [IMPL 213-8] Exporting RTL as a Vivado IP.
+
+****** Vivado v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Apr  8 23:51:07 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source run_ippack.tcl -notrace
+INFO: calling package_hls_ip ip_types=vitis sysgen json_file=C:/Users/Nathan/Documents/SANDS/hls_component/hls_fm_search/hls/hls_data.json outdir=C:/Users/Nathan/Documents/SANDS/hls_component/hls_fm_search/hls/impl/ip srcdir=C:/Users/Nathan/Documents/SANDS/hls_component/hls_fm_search/hls ippack_options_dict= ippack_options_dict=
+INFO: Copied 1 ipmisc file(s) to C:/Users/Nathan/Documents/SANDS/hls_component/hls_fm_search/hls/impl/ip/misc
+INFO: Copied 10 verilog file(s) to C:/Users/Nathan/Documents/SANDS/hls_component/hls_fm_search/hls/impl/ip/hdl/verilog
+INFO: Copied 10 vhdl file(s) to C:/Users/Nathan/Documents/SANDS/hls_component/hls_fm_search/hls/impl/ip/hdl/vhdl
+INFO: Copied 10 swdriver file(s) to C:/Users/Nathan/Documents/SANDS/hls_component/hls_fm_search/hls/impl/ip/drivers
+INFO: Import ports from HDL: C:/Users/Nathan/Documents/SANDS/hls_component/hls_fm_search/hls/impl/ip/hdl/vhdl/hls_fm_search.vhd (hls_fm_search)
+INFO: Add axi4lite interface s_axi_control
+INFO: Add clock interface ap_clk
+INFO: Add reset interface ap_rst_n
+INFO: Add interrupt interface interrupt
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'E:/Xilinx/2025.1/Vivado/data/ip'.
+INFO: Add axi4full interface m_axi_gmem_idx
+INFO: Add axi4full interface m_axi_gmem_pat
+INFO: Calling post_process_vitis to specialize IP
+INFO: Calling post_process_sysgen to specialize IP
+Generating sysgen info xml from json file
+INFO: Created IP C:/Users/Nathan/Documents/SANDS/hls_component/hls_fm_search/hls/impl/ip/component.xml
+INFO: Created IP archive C:/Users/Nathan/Documents/SANDS/hls_component/hls_fm_search/hls/impl/ip/xilinx_com_hld_hls_fm_search_2_0.zip
+INFO: [Common 17-206] Exiting Vivado at Wed Apr  8 23:51:14 2026...
+INFO: [HLS 200-802] Generated output file C:/Users/Nathan/Documents/SANDS/fm_index_ip.zip
+INFO: [HLS 200-112] Total CPU user time: 1 seconds. Total CPU system time: 1 seconds. Total elapsed time: 10.339 seconds; peak allocated memory: 224.785 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 14s

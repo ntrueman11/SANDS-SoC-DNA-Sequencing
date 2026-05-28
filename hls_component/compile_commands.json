@@ -1,0 +1,27 @@
+[
+  {
+    "directory": "C:\\Users\\Nathan\\Documents\\SANDS\\hls_component",
+    "arguments": [
+      "E:\\Xilinx\\2025.1\\Vitis\\vcxx\\libexec\\clang++.exe",
+      "--sysroot=E:\\Xilinx\\2025.1\\Vitis\\tps\\mingw\\10.0.0\\win64.o\\nt",
+      "-fhls",
+      "-hls-syn-headers-dir=E:\\Xilinx\\2025.1\\Vitis\\common\\technology\\autopilot",
+      "-fhlstoplevel=hls_fm_search",
+      "-c",
+      "C:\\Users\\Nathan\\Documents\\SANDS\\hls_component\\..\\fm_index_hls.cpp"
+    ],
+    "file": "C:\\Users\\Nathan\\Documents\\SANDS\\hls_component\\..\\fm_index_hls.cpp"
+  },
+  {
+    "directory": "C:\\Users\\Nathan\\Documents\\SANDS\\hls_component",
+    "arguments": [
+      "E:\\Xilinx\\2025.1\\Vitis\\vcxx\\libexec\\clang++.exe",
+      "--sysroot=E:\\Xilinx\\2025.1\\Vitis\\tps\\mingw\\10.0.0\\win64.o\\nt",
+      "-fhls-tb",
+      "-hls-sim-headers-dir=E:\\Xilinx\\2025.1\\Vitis\\include",
+      "-c",
+      "C:\\Users\\Nathan\\Documents\\SANDS\\hls_component\\..\\fm_index_tb.cpp"
+    ],
+    "file": "C:\\Users\\Nathan\\Documents\\SANDS\\hls_component\\..\\fm_index_tb.cpp"
+  }
+]

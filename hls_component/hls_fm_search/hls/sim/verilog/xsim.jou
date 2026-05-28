@@ -1,0 +1,25 @@
+#-----------------------------------------------------------
+# xsim v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Wed Apr  8 23:37:15 2026
+# Process ID         : 48528
+# Current directory  : C:/Users/Nathan/Documents/SANDS/hls_component/hls_fm_search/hls/sim/verilog
+# Command line       : xsim.exe -mode tcl -source {xsim.dir/hls_fm_search/xsim_script.tcl}
+# Log file           : C:/Users/Nathan/Documents/SANDS/hls_component/hls_fm_search/hls/sim/verilog/xsim.log
+# Journal file       : C:/Users/Nathan/Documents/SANDS/hls_component/hls_fm_search/hls/sim/verilog\xsim.jou
+# Running On         : DESKTOP-046Q175
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i7-12700KF
+# CPU Frequency      : 3610 MHz
+# CPU Physical cores : 12
+# CPU Logical cores  : 20
+# Host memory        : 34212 MB
+# Swap memory        : 3892 MB
+# Total Virtual      : 38105 MB
+# Available Virtual  : 8334 MB
+#-----------------------------------------------------------
+source xsim.dir/hls_fm_search/xsim_script.tcl
+source hls_fm_search.tcl

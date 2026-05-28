@@ -1,0 +1,8 @@
+{
+  "workspaceRoot": "C:\\Users\\Nathan\\Documents\\SANDS",
+  "mapping": {
+    "hls_component\\..\\fm_index_hls.cpp": "hls_component",
+    "hls_component\\..\\fm_index_tb.cpp": "hls_component",
+    "hls_component\\..\\fm_index_hls.h": "hls_component"
+  }
+}

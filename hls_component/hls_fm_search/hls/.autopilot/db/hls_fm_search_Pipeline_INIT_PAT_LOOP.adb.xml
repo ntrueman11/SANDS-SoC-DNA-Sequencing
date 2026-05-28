@@ -1,0 +1,505 @@
+<stg><name>hls_fm_search_Pipeline_INIT_PAT_LOOP</name>
+
+
+<trans_list>
+
+<trans id="38" from="1" to="2">
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+</trans>
+
+<trans id="35" from="2" to="3">
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+</trans>
+</trans_list>
+
+
+
+<state_list>
+
+<state id="1" st_id="2">
+
+<operation id="6" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="5" bw="8" op_0_bw="32">
+<![CDATA[
+newFuncRoot:0 %i_1 = alloca i32 1
+
+]]></Node>
+<StgValue><ssdm name="i_1"/></StgValue>
+</operation>
+
+<operation id="7" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="6" bw="0" op_0_bw="0" op_1_bw="8" op_2_bw="0" op_3_bw="32" op_4_bw="32" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="0" op_10_bw="0" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="0" op_16_bw="0" op_17_bw="32" op_18_bw="32" op_19_bw="32">
+<![CDATA[
+newFuncRoot:1 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i8 %gmem_pat, void @empty, i32 0, i32 0, void @empty_0, i32 0, i32 128, void @empty_3, void @empty_2, void @empty_0, i32 16, i32 16, i32 16, i32 16, void @empty_0, void @empty_0, i32 4294967295, i32 0, i32 0
+
+]]></Node>
+<StgValue><ssdm name="specinterface_ln0"/></StgValue>
+</operation>
+
+<operation id="8" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="7" bw="64" op_0_bw="64" op_1_bw="64">
+<![CDATA[
+newFuncRoot:2 %pattern_read = read i64 @_ssdm_op_Read.ap_auto.i64, i64 %pattern
+
+]]></Node>
+<StgValue><ssdm name="pattern_read"/></StgValue>
+</operation>
+
+<operation id="9" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="8" bw="32" op_0_bw="32" op_1_bw="32">
+<![CDATA[
+newFuncRoot:3 %pattern_len_read = read i32 @_ssdm_op_Read.ap_auto.i32, i32 %pattern_len
+
+]]></Node>
+<StgValue><ssdm name="pattern_len_read"/></StgValue>
+</operation>
+
+<operation id="10" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="9" bw="0" op_0_bw="8" op_1_bw="8">
+<![CDATA[
+newFuncRoot:4 %store_ln43 = store i8 0, i8 %i_1
+
+]]></Node>
+<StgValue><ssdm name="store_ln43"/></StgValue>
+</operation>
+
+<operation id="11" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="10" bw="0" op_0_bw="0">
+<![CDATA[
+newFuncRoot:5 %br_ln0 = br void %for.inc12
+
+]]></Node>
+<StgValue><ssdm name="br_ln0"/></StgValue>
+</operation>
+
+<operation id="12" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="12" bw="8" op_0_bw="8" op_1_bw="0">
+<![CDATA[
+for.inc12:0 %i = load i8 %i_1
+
+]]></Node>
+<StgValue><ssdm name="i"/></StgValue>
+</operation>
+
+<operation id="13" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="13" bw="0" op_0_bw="0" op_1_bw="8">
+<![CDATA[
+for.inc12:1 %specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i8 %gmem_pat
+
+]]></Node>
+<StgValue><ssdm name="specbitsmap_ln0"/></StgValue>
+</operation>
+
+<operation id="14" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="14" bw="32" op_0_bw="8">
+<![CDATA[
+for.inc12:2 %zext_ln43_1 = zext i8 %i
+
+]]></Node>
+<StgValue><ssdm name="zext_ln43_1"/></StgValue>
+</operation>
+
+<operation id="15" st_id="1" stage="1" lat="1">
+<core>Cmp</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="15" bw="1" op_0_bw="32" op_1_bw="32">
+<![CDATA[
+for.inc12:3 %icmp_ln43 = icmp_eq  i32 %zext_ln43_1, i32 %pattern_len_read
+
+]]></Node>
+<StgValue><ssdm name="icmp_ln43"/></StgValue>
+</operation>
+
+<operation id="16" st_id="1" stage="1" lat="1">
+<core>Adder</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="16" bw="8" op_0_bw="8" op_1_bw="8">
+<![CDATA[
+for.inc12:4 %add_ln43 = add i8 %i, i8 1
+
+]]></Node>
+<StgValue><ssdm name="add_ln43"/></StgValue>
+</operation>
+
+<operation id="17" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="17" bw="0" op_0_bw="1" op_1_bw="0" op_2_bw="0">
+<![CDATA[
+for.inc12:5 %br_ln43 = br i1 %icmp_ln43, void %for.inc12.split, void %for.end14.loopexit.exitStub
+
+]]></Node>
+<StgValue><ssdm name="br_ln43"/></StgValue>
+</operation>
+
+<operation id="18" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln43" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="19" bw="64" op_0_bw="64" op_1_bw="64">
+<![CDATA[
+for.inc12.split:0 %gmem_pat_addr = getelementptr i8 %gmem_pat, i64 %pattern_read
+
+]]></Node>
+<StgValue><ssdm name="gmem_pat_addr"/></StgValue>
+</operation>
+
+<operation id="19" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln43" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="26" bw="0" op_0_bw="8" op_1_bw="8" op_2_bw="0" op_3_bw="0">
+<![CDATA[
+for.inc12.split:7 %store_ln43 = store i8 %add_ln43, i8 %i_1
+
+]]></Node>
+<StgValue><ssdm name="store_ln43"/></StgValue>
+</operation>
+</state>
+
+<state id="2" st_id="3">
+
+<operation id="20" st_id="2" stage="1" lat="1">
+<core>m_axi</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="23" bw="8" op_0_bw="8" op_1_bw="8">
+<![CDATA[
+for.inc12.split:4 %gmem_pat_addr_read = read i8 @_ssdm_op_Read.m_axi.p1i8, i64 %gmem_pat_addr
+
+]]></Node>
+<StgValue><ssdm name="gmem_pat_addr_read"/></StgValue>
+</operation>
+
+<operation id="27" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln43" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="29" bw="0">
+<![CDATA[
+for.end14.loopexit.exitStub:0 %ret_ln0 = ret
+
+]]></Node>
+<StgValue><ssdm name="ret_ln0"/></StgValue>
+</operation>
+</state>
+
+<state id="3" st_id="4">
+
+<operation id="21" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="20" bw="64" op_0_bw="8">
+<![CDATA[
+for.inc12.split:1 %zext_ln43 = zext i8 %i
+
+]]></Node>
+<StgValue><ssdm name="zext_ln43"/></StgValue>
+</operation>
+
+<operation id="22" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="21" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="32" op_4_bw="32" op_5_bw="0">
+<![CDATA[
+for.inc12.split:2 %specpipeline_ln44 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, void @empty_0
+
+]]></Node>
+<StgValue><ssdm name="specpipeline_ln44"/></StgValue>
+</operation>
+
+<operation id="23" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="22" bw="0" op_0_bw="0" op_1_bw="0">
+<![CDATA[
+for.inc12.split:3 %specloopname_ln43 = specloopname void @_ssdm_op_SpecLoopName, void @empty_15
+
+]]></Node>
+<StgValue><ssdm name="specloopname_ln43"/></StgValue>
+</operation>
+
+<operation id="24" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="24" bw="7" op_0_bw="8" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc12.split:5 %local_pattern_addr = getelementptr i8 %local_pattern, i64 0, i64 %zext_ln43
+
+]]></Node>
+<StgValue><ssdm name="local_pattern_addr"/></StgValue>
+</operation>
+
+<operation id="25" st_id="3" stage="1" lat="1">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="25" bw="0" op_0_bw="8" op_1_bw="7">
+<![CDATA[
+for.inc12.split:6 %store_ln45 = store i8 %gmem_pat_addr_read, i7 %local_pattern_addr
+
+]]></Node>
+<StgValue><ssdm name="store_ln45"/></StgValue>
+</operation>
+
+<operation id="26" st_id="3" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="27" bw="0" op_0_bw="0">
+<![CDATA[
+for.inc12.split:8 %br_ln43 = br void %for.inc12
+
+]]></Node>
+<StgValue><ssdm name="br_ln43"/></StgValue>
+</operation>
+</state>
+</state_list>
+
+
+<ports>
+<port id="39" name="gmem_pat" dir="0" iftype="4">
+<core>NULL</core><StgValue><ssdm name="gmem_pat"/><MemPortTyVec>0 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="40" name="pattern_len" dir="0" iftype="0">
+<core>NULL</core><StgValue><ssdm name="pattern_len"/></StgValue>
+</port>
+<port id="41" name="pattern" dir="0" iftype="0">
+<core>NULL</core><StgValue><ssdm name="pattern"/></StgValue>
+</port>
+<port id="42" name="local_pattern" dir="1" iftype="1">
+<core>RAM</core><StgValue><ssdm name="local_pattern"/><MemPortTyVec>0 3 </MemPortTyVec>
+</StgValue>
+</port>
+</ports>
+
+
+<dataflows>
+<dataflow id="44" from="StgValue_43" to="i_1" fromId="43" toId="6">
+</dataflow>
+<dataflow id="46" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="45" toId="7">
+</dataflow>
+<dataflow id="47" from="gmem_pat" to="specinterface_ln0" fromId="39" toId="7">
+</dataflow>
+<dataflow id="49" from="empty" to="specinterface_ln0" fromId="48" toId="7">
+</dataflow>
+<dataflow id="51" from="StgValue_50" to="specinterface_ln0" fromId="50" toId="7">
+</dataflow>
+<dataflow id="52" from="StgValue_50" to="specinterface_ln0" fromId="50" toId="7">
+</dataflow>
+<dataflow id="54" from="empty_0" to="specinterface_ln0" fromId="53" toId="7">
+</dataflow>
+<dataflow id="55" from="StgValue_50" to="specinterface_ln0" fromId="50" toId="7">
+</dataflow>
+<dataflow id="57" from="StgValue_56" to="specinterface_ln0" fromId="56" toId="7">
+</dataflow>
+<dataflow id="59" from="empty_3" to="specinterface_ln0" fromId="58" toId="7">
+</dataflow>
+<dataflow id="61" from="empty_2" to="specinterface_ln0" fromId="60" toId="7">
+</dataflow>
+<dataflow id="62" from="empty_0" to="specinterface_ln0" fromId="53" toId="7">
+</dataflow>
+<dataflow id="64" from="StgValue_63" to="specinterface_ln0" fromId="63" toId="7">
+</dataflow>
+<dataflow id="65" from="StgValue_63" to="specinterface_ln0" fromId="63" toId="7">
+</dataflow>
+<dataflow id="66" from="StgValue_63" to="specinterface_ln0" fromId="63" toId="7">
+</dataflow>
+<dataflow id="67" from="StgValue_63" to="specinterface_ln0" fromId="63" toId="7">
+</dataflow>
+<dataflow id="68" from="empty_0" to="specinterface_ln0" fromId="53" toId="7">
+</dataflow>
+<dataflow id="69" from="empty_0" to="specinterface_ln0" fromId="53" toId="7">
+</dataflow>
+<dataflow id="71" from="StgValue_70" to="specinterface_ln0" fromId="70" toId="7">
+</dataflow>
+<dataflow id="72" from="StgValue_50" to="specinterface_ln0" fromId="50" toId="7">
+</dataflow>
+<dataflow id="73" from="StgValue_50" to="specinterface_ln0" fromId="50" toId="7">
+</dataflow>
+<dataflow id="75" from="_ssdm_op_Read.ap_auto.i64" to="pattern_read" fromId="74" toId="8">
+</dataflow>
+<dataflow id="76" from="pattern" to="pattern_read" fromId="41" toId="8">
+</dataflow>
+<dataflow id="78" from="_ssdm_op_Read.ap_auto.i32" to="pattern_len_read" fromId="77" toId="9">
+</dataflow>
+<dataflow id="79" from="pattern_len" to="pattern_len_read" fromId="40" toId="9">
+</dataflow>
+<dataflow id="81" from="StgValue_80" to="store_ln43" fromId="80" toId="10">
+</dataflow>
+<dataflow id="82" from="i_1" to="store_ln43" fromId="6" toId="10">
+</dataflow>
+<dataflow id="83" from="i_1" to="i" fromId="6" toId="12">
+</dataflow>
+<dataflow id="85" from="_ssdm_op_SpecBitsMap" to="specbitsmap_ln0" fromId="84" toId="13">
+</dataflow>
+<dataflow id="86" from="gmem_pat" to="specbitsmap_ln0" fromId="39" toId="13">
+</dataflow>
+<dataflow id="87" from="i" to="zext_ln43_1" fromId="12" toId="14">
+</dataflow>
+<dataflow id="88" from="zext_ln43_1" to="icmp_ln43" fromId="14" toId="15">
+</dataflow>
+<dataflow id="89" from="pattern_len_read" to="icmp_ln43" fromId="9" toId="15">
+</dataflow>
+<dataflow id="90" from="i" to="add_ln43" fromId="12" toId="16">
+</dataflow>
+<dataflow id="92" from="StgValue_91" to="add_ln43" fromId="91" toId="16">
+</dataflow>
+<dataflow id="93" from="icmp_ln43" to="br_ln43" fromId="15" toId="17">
+</dataflow>
+<dataflow id="94" from="gmem_pat" to="gmem_pat_addr" fromId="39" toId="18">
+</dataflow>
+<dataflow id="95" from="pattern_read" to="gmem_pat_addr" fromId="8" toId="18">
+</dataflow>
+<dataflow id="96" from="add_ln43" to="store_ln43" fromId="16" toId="19">
+</dataflow>
+<dataflow id="97" from="i_1" to="store_ln43" fromId="6" toId="19">
+</dataflow>
+<dataflow id="99" from="_ssdm_op_Read.m_axi.p1i8" to="gmem_pat_addr_read" fromId="98" toId="20">
+</dataflow>
+<dataflow id="100" from="gmem_pat_addr" to="gmem_pat_addr_read" fromId="18" toId="20">
+</dataflow>
+<dataflow id="101" from="i" to="zext_ln43" fromId="12" toId="21">
+</dataflow>
+<dataflow id="103" from="_ssdm_op_SpecPipeline" to="specpipeline_ln44" fromId="102" toId="22">
+</dataflow>
+<dataflow id="104" from="StgValue_43" to="specpipeline_ln44" fromId="43" toId="22">
+</dataflow>
+<dataflow id="105" from="StgValue_50" to="specpipeline_ln44" fromId="50" toId="22">
+</dataflow>
+<dataflow id="106" from="StgValue_50" to="specpipeline_ln44" fromId="50" toId="22">
+</dataflow>
+<dataflow id="107" from="StgValue_50" to="specpipeline_ln44" fromId="50" toId="22">
+</dataflow>
+<dataflow id="108" from="empty_0" to="specpipeline_ln44" fromId="53" toId="22">
+</dataflow>
+<dataflow id="110" from="_ssdm_op_SpecLoopName" to="specloopname_ln43" fromId="109" toId="23">
+</dataflow>
+<dataflow id="112" from="empty_15" to="specloopname_ln43" fromId="111" toId="23">
+</dataflow>
+<dataflow id="113" from="local_pattern" to="local_pattern_addr" fromId="42" toId="24">
+</dataflow>
+<dataflow id="115" from="StgValue_114" to="local_pattern_addr" fromId="114" toId="24">
+</dataflow>
+<dataflow id="116" from="zext_ln43" to="local_pattern_addr" fromId="21" toId="24">
+</dataflow>
+<dataflow id="117" from="gmem_pat_addr_read" to="store_ln45" fromId="20" toId="25">
+</dataflow>
+<dataflow id="118" from="local_pattern_addr" to="store_ln45" fromId="24" toId="25">
+</dataflow>
+<dataflow id="119" from="icmp_ln43" to="StgValue_2" fromId="15" toId="2">
+</dataflow>
+<dataflow id="120" from="icmp_ln43" to="StgValue_3" fromId="15" toId="3">
+</dataflow>
+</dataflows>
+
+
+</stg>

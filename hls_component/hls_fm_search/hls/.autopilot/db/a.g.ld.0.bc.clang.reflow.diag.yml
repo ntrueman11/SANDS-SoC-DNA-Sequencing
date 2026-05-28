@@ -1,0 +1,201 @@
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+DebugLoc:        { File: ../fm_index_hls.cpp, Line: 55, Column: 26 }
+Function:        hls_fm_search
+Args:            
+  - Callee:          'get_alpha_idx(unsigned char)'
+    DebugLoc:        { File: ../fm_index_hls.cpp, Line: 3, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          hls_fm_search
+    DebugLoc:        { File: ../fm_index_hls.cpp, Line: 18, Column: 0 }
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+DebugLoc:        { File: ../fm_index_hls.cpp, Line: 55, Column: 26 }
+Function:        hls_fm_search
+Args:            
+  - Callee:          'get_alpha_idx(unsigned char)'
+    DebugLoc:        { File: ../fm_index_hls.cpp, Line: 3, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          hls_fm_search
+    DebugLoc:        { File: ../fm_index_hls.cpp, Line: 18, Column: 0 }
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+Function:        apatb_hls_fm_search_ir
+Args:            
+  - Callee:          hls_fm_search
+    DebugLoc:        { File: ../fm_index_hls.cpp, Line: 18, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          apatb_hls_fm_search_ir
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Passed
+Pass:            reflow-inliner
+Name:            Inline
+DebugLoc:        { File: ../fm_index_hls.cpp, Line: 18, Column: 0 }
+Function:        hls_fm_search
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'get_alpha_idx(unsigned char)'
+    DebugLoc:        { File: ../fm_index_hls.cpp, Line: 3, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          hls_fm_search
+    DebugLoc:        { File: ../fm_index_hls.cpp, Line: 18, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: ../fm_index_hls.cpp, Line: 25, Column: 11 }
+Function:        hls_fm_search
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          local_count
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-burst-inference
+Name:            BurstInferred
+DebugLoc:        { File: ../fm_index_hls.cpp, Line: 43, Column: 20 }
+Function:        hls_fm_search
+Args:            
+  - String:          'Sequential '
+  - Direction:       read
+  - String:          ' of '
+  - Length:          variable
+  - String:          ' length'
+  - String:          ' has been inferred'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        pattern6seq
+  - ArrayName:       pattern
+  - String:          ' '
+  - BundleName:      gmem_pat
+  - String:          ' '
+  - LoopName:        INIT_PAT_LOOP
+  - String:          ' '
+  - LoopLoc:         '../fm_index_hls.cpp:43:20'
+  - String:          ' '
+  - Function:        hls_fm_search
+    DebugLoc:        { File: ../fm_index_hls.cpp, Line: 18, Column: 0 }
+  - String:          ' '
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      load
+    DebugLoc:        { File: ../fm_index_hls.cpp, Line: 45, Column: 21 }
+  - OrigDirection:   read
+  - OrigID:          for.inc12.load.4
+...
+--- !Missed
+Pass:            reflow-burst-inference
+Name:            InsufficientAlignment
+DebugLoc:        { File: ../fm_index_hls.cpp, Line: 30, Column: 19 }
+Function:        hls_fm_search
+Args:            
+  - String:          'Alignment is insufficient, current alignment is '
+  - Align:           '1'
+  - String:          ' byte(s) but '
+  - RequiredAlign:   '4'
+  - String:          ' is required'
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      local_count
+    DebugLoc:        { File: ../fm_index_hls.cpp, Line: 30, Column: 19 }
+  - OrigDirection:   read
+  - OrigID:          for.inc.load.13
+  - ArrayName:       idx_data
+  - String:          ' '
+  - BundleName:      gmem_idx
+  - String:          ' '
+  - Function:        hls_fm_search
+    DebugLoc:        { File: ../fm_index_hls.cpp, Line: 18, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-widen
+Name:            GreaterOrEqualThreshold
+DebugLoc:        { File: ../fm_index_hls.cpp, Line: 43, Column: 20 }
+Function:        hls_fm_search
+Args:            
+  - String:          'Could not widen since type '
+  - Type:            i8
+  - String:          ' size is greater than or equal to the max_widen_bitwidth threshold of '
+  - Threshold:       '0'
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      call
+    DebugLoc:        { File: ../fm_index_hls.cpp, Line: 43, Column: 20 }
+  - OrigDirection:   read
+  - OrigID:          pattern6seq
+  - ArrayName:       pattern
+  - String:          ' '
+  - BundleName:      gmem_pat
+  - String:          ' '
+  - LoopName:        INIT_PAT_LOOP
+  - String:          ' '
+  - LoopLoc:         '../fm_index_hls.cpp:43:20'
+  - String:          ' '
+  - Function:        hls_fm_search
+    DebugLoc:        { File: ../fm_index_hls.cpp, Line: 18, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-summary
+Name:            BurstInferredVerboseSummary
+DebugLoc:        { File: ../fm_index_hls.cpp, Line: 43, Column: 20 }
+Function:        hls_fm_search
+Args:            
+  - String:          'Multiple burst '
+  - Direction:       reads
+  - String:          ' of '
+  - Length:          variable
+  - String:          ' length and bit width '
+  - Width:           '8'
+  - String:          ' has been inferred.'
+  - String:          ' These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        seq1
+  - ArrayName:       ''
+  - String:          ' '
+  - BundleName:      gmem_pat
+  - String:          ' '
+  - LoopName:        INIT_PAT_LOOP
+  - String:          ' '
+  - LoopLoc:         '../fm_index_hls.cpp:43:20'
+  - String:          ' '
+  - Function:        hls_fm_search
+    DebugLoc:        { File: ../fm_index_hls.cpp, Line: 18, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-summary
+Name:            BurstInferredSummary
+DebugLoc:        { File: ../fm_index_hls.cpp, Line: 43, Column: 20 }
+Function:        hls_fm_search
+Args:            
+  - String:          'Multiple burst '
+  - Direction:       reads
+  - String:          ' of '
+  - Length:          variable
+  - String:          ' length and bit width '
+  - Width:           '8'
+  - String:          ' in loop '''
+  - LoopName:        INIT_PAT_LOOP
+  - String:          '''('
+  - LoopLoc:         '../fm_index_hls.cpp:43:20'
+  - String:          ')'
+  - String:          ' has been inferred on bundle '''
+  - BundleName:      gmem_pat
+  - String:          '''.'
+  - String:          ' These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.'
+...

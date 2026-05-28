@@ -1,0 +1,218 @@
+
+
+================================================================
+== Synthesis Summary Report of 'hls_fm_search'
+================================================================
++ General Information: 
+    * Date:           Wed Apr  8 23:32:46 2026
+    * Version:        2025.1 (Build 6135595 on May 21 2025)
+    * Project:        hls_fm_search
+    * Solution:       hls (Vivado IP Flow Target)
+    * Product family: zynquplus
+    * Target device:  xczu9eg-ffvb1156-2-e
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +-------------------------------------------+---------+-------+---------+---------+----------+---------+------+----------+---------+----+------------+------------+-----+
+    |                  Modules                  |  Issue  |       |      Latency      | Iteration|         | Trip |          |         |    |            |            |     |
+    |                  & Loops                  |   Type  | Slack | (cycles)|   (ns)  |  Latency | Interval| Count| Pipelined|  BRAM   | DSP|     FF     |     LUT    | URAM|
+    +-------------------------------------------+---------+-------+---------+---------+----------+---------+------+----------+---------+----+------------+------------+-----+
+    |+ hls_fm_search                            |   Timing|  -4.15|        -|        -|         -|        -|     -|        no|  5 (~0%)|   -|  3198 (~0%)|   4677 (1%)|    -|
+    | + hls_fm_search_Pipeline_INIT_COUNT_LOOP  |        -|   0.00|       21|  210.000|         -|       12|     -|    rewind|        -|   -|   536 (~0%)|   638 (~0%)|    -|
+    |  o INIT_COUNT_LOOP                        |       II|   7.30|       19|  190.000|        12|        2|     5|       yes|        -|   -|           -|           -|    -|
+    | + hls_fm_search_Pipeline_INIT_PAT_LOOP    |        -|   0.00|        -|        -|         -|        0|     -|    rewind|        -|   -|    38 (~0%)|   103 (~0%)|    -|
+    |  o INIT_PAT_LOOP                          |        -|   7.30|        -|        -|         3|        1|     -|       yes|        -|   -|           -|           -|    -|
+    | + hls_fm_search_Pipeline_SEARCH_LOOP      |   Timing|  -4.15|        -|        -|         -|        -|     -|        no|        -|   -|   335 (~0%)|  1249 (~0%)|    -|
+    |  o SEARCH_LOOP                            |       II|   7.30|        -|        -|        13|       13|     -|       yes|        -|   -|           -|           -|    -|
+    +-------------------------------------------+---------+-------+---------+---------+----------+---------+------+----------+---------+----+------------+------------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* M_AXI
++----------------+------------+------------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| Interface      | Read/Write | Data Width       | Address Width | Latency | Offset | Register | Max Widen | Max Read     | Max Write    | Num Read    | Num Write   | Resource Estimate |
+|                |            | (SW->HW)         |               |         |        |          | Bitwidth  | Burst Length | Burst Length | Outstanding | Outstanding |                   |
++----------------+------------+------------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| m_axi_gmem_idx | READ_ONLY  | 3705032896 -> 32 | 64            | 0       | slave  | 0        | 0         | 16           | 16           | 16          | 16          | BRAM=2            |
+| m_axi_gmem_pat | READ_ONLY  | 8 -> 8           | 64            | 0       | slave  | 0        | 0         | 16           | 16           | 16          | 16          | BRAM=2            |
++----------------+------------+------------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+
+* S_AXILITE Interfaces
++---------------+------------+---------------+--------+----------+
+| Interface     | Data Width | Address Width | Offset | Register |
++---------------+------------+---------------+--------+----------+
+| s_axi_control | 32         | 6             | 28     | 0        |
++---------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++---------------+-------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface     | Register    | Offset | Width | Access | Description                      | Bit Fields                                                           |
++---------------+-------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_control | CTRL        | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_control | GIER        | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_control | IP_IER      | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_control | IP_ISR      | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
+| s_axi_control | ap_return_1 | 0x10   | 32    | R      | Data signal of ap_return         |                                                                      |
+| s_axi_control | ap_return_2 | 0x14   | 32    | R      | Data signal of ap_return         |                                                                      |
+| s_axi_control | idx_data_1  | 0x1c   | 32    | W      | Data signal of idx_data          |                                                                      |
+| s_axi_control | idx_data_2  | 0x20   | 32    | W      | Data signal of idx_data          |                                                                      |
+| s_axi_control | pattern_1   | 0x28   | 32    | W      | Data signal of pattern           |                                                                      |
+| s_axi_control | pattern_2   | 0x2c   | 32    | W      | Data signal of pattern           |                                                                      |
+| s_axi_control | pattern_len | 0x34   | 32    | W      | Data signal of pattern_len       |                                                                      |
++---------------+-------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++-------------+-----------+------------------------+
+| Argument    | Direction | Datatype               |
++-------------+-----------+------------------------+
+| idx_data    | in        |  const *               |
+| pattern     | in        | char const *           |
+| pattern_len | in        | unsigned int           |
+| return      | out       | long long unsigned int |
++-------------+-----------+------------------------+
+
+* SW-to-HW Mapping
++-------------+----------------+-----------+----------+---------------------------------------+
+| Argument    | HW Interface   | HW Type   | HW Usage | HW Info                               |
++-------------+----------------+-----------+----------+---------------------------------------+
+| idx_data    | m_axi_gmem_idx | interface |          | channel=0                             |
+| idx_data    | s_axi_control  | register  | offset   | name=idx_data_1 offset=0x1c range=32  |
+| idx_data    | s_axi_control  | register  | offset   | name=idx_data_2 offset=0x20 range=32  |
+| pattern     | m_axi_gmem_pat | interface |          | channel=0                             |
+| pattern     | s_axi_control  | register  | offset   | name=pattern_1 offset=0x28 range=32   |
+| pattern     | s_axi_control  | register  | offset   | name=pattern_2 offset=0x2c range=32   |
+| pattern_len | s_axi_control  | register  |          | name=pattern_len offset=0x34 range=32 |
+| return      | s_axi_control  | register  |          | name=ap_return_1 offset=0x10 range=32 |
+| return      | s_axi_control  | register  |          | name=ap_return_2 offset=0x14 range=32 |
++-------------+----------------+-----------+----------+---------------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++----------------+-----------+----------+-------+---------------+---------------------------+
+| HW Interface   | Direction | Length   | Width | Loop          | Loop Location             |
++----------------+-----------+----------+-------+---------------+---------------------------+
+| m_axi_gmem_pat | read      | variable | 8     | INIT_PAT_LOOP | ../fm_index_hls.cpp:43:20 |
++----------------+-----------+----------+-------+---------------+---------------------------+
+
+* All M_AXI Variable Accesses
++----------------+----------+---------------------------+-----------+--------------+----------+---------------+---------------------------+------------+------------------------------------------------------------------------------------------------------+
+| HW Interface   | Variable | Access Location           | Direction | Burst Status | Length   | Loop          | Loop Location             | Resolution | Problem                                                                                              |
++----------------+----------+---------------------------+-----------+--------------+----------+---------------+---------------------------+------------+------------------------------------------------------------------------------------------------------+
+| m_axi_gmem_idx | idx_data | ../fm_index_hls.cpp:30:19 | read      | Fail         |          |               |                           | 214-228    | Alignment is insufficient, current alignment is 1 byte(s) but 4 is required                          |
+| m_axi_gmem_pat | pattern  | ../fm_index_hls.cpp:45:21 | read      | Widen Fail   |          | INIT_PAT_LOOP | ../fm_index_hls.cpp:43:20 | 214-353    | Could not widen since type i8 size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem_pat | pattern  | ../fm_index_hls.cpp:45:21 | read      | Inferred     | variable | INIT_PAT_LOOP | ../fm_index_hls.cpp:43:20 |            |                                                                                                      |
++----------------+----------+---------------------------+-----------+--------------+----------+---------------+---------------------------+------------+------------------------------------------------------------------------------------------------------+
+
+    * Resolution URL: docs.xilinx.com/access/sources/dita/topic?Doc_Version=2025.1%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+
+================================================================
+== Bind Op Report
+================================================================
++-------------------------------------------+-----+--------+----------------+-----------+--------------------------+---------+
+| Name                                      | DSP | Pragma | Variable       | Op        | Impl                     | Latency |
++-------------------------------------------+-----+--------+----------------+-----------+--------------------------+---------+
+| + hls_fm_search                           | 0   |        |                |           |                          |         |
+|   add_ln28_fu_259_p2                      |     |        | add_ln28       | add       | fabric                   | 0       |
+|   empty_fu_271_p2                         |     |        | empty          | setne     | auto                     | 0       |
+|   p_cast25_fu_277_p3                      |     |        | p_cast25       | select    | auto_sel                 | 0       |
+|   icmp_ln49_fu_319_p2                     |     |        | icmp_ln49      | setne     | auto                     | 0       |
+|   select_ln49_fu_324_p3                   |     |        | select_ln49    | select    | auto_sel                 | 0       |
+|   lshr_ln49_fu_379_p2                     |     |        | lshr_ln49      | lshr      | auto_pipe                | 0       |
+|   high_fu_389_p2                          |     |        | high           | add       | fabric                   | 0       |
+|   i_fu_395_p2                             |     |        | i              | add       | fabric                   | 0       |
+|   empty_28_fu_408_p2                      |     |        | empty_28       | add       | fabric                   | 0       |
+|  + hls_fm_search_Pipeline_INIT_COUNT_LOOP | 0   |        |                |           |                          |         |
+|    empty_24_fu_201_p2                     |     |        | empty_24       | seteq     | auto                     | 0       |
+|    icmp_ln28_fu_215_p2                    |     |        | icmp_ln28      | seteq     | auto                     | 0       |
+|    add_ln28_1_fu_221_p2                   |     |        | add_ln28_1     | add       | fabric                   | 0       |
+|    add_ln30_fu_239_p2                     |     |        | add_ln30       | add       | fabric                   | 0       |
+|    lshr_ln30_fu_296_p2                    |     |        | lshr_ln30      | lshr      | auto_pipe                | 0       |
+|    icmp_ln30_fu_305_p2                    |     |        | icmp_ln30      | seteq     | auto                     | 0       |
+|    icmp_ln30_1_fu_310_p2                  |     |        | icmp_ln30_1    | seteq     | auto                     | 0       |
+|    icmp_ln30_2_fu_315_p2                  |     |        | icmp_ln30_2    | seteq     | auto                     | 0       |
+|    icmp_ln30_3_fu_320_p2                  |     |        | icmp_ln30_3    | seteq     | auto                     | 0       |
+|    or_ln30_fu_325_p2                      |     |        | or_ln30        | or        | auto                     | 0       |
+|    or_ln30_1_fu_331_p2                    |     |        | or_ln30_1      | or        | auto                     | 0       |
+|    or_ln30_2_fu_337_p2                    |     |        | or_ln30_2      | or        | auto                     | 0       |
+|    local_count_10_fu_343_p3               |     |        | local_count_10 | select    | auto_sel                 | 0       |
+|    local_count_9_fu_351_p3                |     |        | local_count_9  | select    | auto_sel                 | 0       |
+|    local_count_8_fu_359_p3                |     |        | local_count_8  | select    | auto_sel                 | 0       |
+|    local_count_7_fu_367_p3                |     |        | local_count_7  | select    | auto_sel                 | 0       |
+|    local_count_6_fu_375_p3                |     |        | local_count_6  | select    | auto_sel                 | 0       |
+|  + hls_fm_search_Pipeline_INIT_PAT_LOOP   | 0   |        |                |           |                          |         |
+|    icmp_ln43_fu_94_p2                     |     |        | icmp_ln43      | seteq     | auto                     | 0       |
+|    add_ln43_fu_100_p2                     |     |        | add_ln43       | add       | fabric                   | 0       |
+|  + hls_fm_search_Pipeline_SEARCH_LOOP     | 0   |        |                |           |                          |         |
+|    icmp_ln57_fu_317_p2                    |     |        | icmp_ln57      | seteq     | auto                     | 0       |
+|    add_ln57_fu_348_p2                     |     |        | add_ln57       | add       | fabric                   | 0       |
+|    add_ln57_3_fu_377_p2                   |     |        | add_ln57_3     | add       | fabric                   | 0       |
+|    icmp_ln57_1_fu_402_p2                  |     |        | icmp_ln57_1    | setne     | auto                     | 0       |
+|    select_ln57_fu_408_p3                  |     |        | select_ln57    | select    | auto_sel                 | 0       |
+|    lshr_ln57_fu_552_p2                    |     |        | lshr_ln57      | lshr      | auto_pipe                | 0       |
+|    add_ln58_2_fu_470_p2                   |     |        | add_ln58_2     | add       | fabric                   | 0       |
+|    icmp_ln58_fu_515_p2                    |     |        | icmp_ln58      | setne     | auto                     | 0       |
+|    select_ln58_fu_520_p3                  |     |        | select_ln58    | select    | auto_sel                 | 0       |
+|    lshr_ln58_fu_591_p2                    |     |        | lshr_ln58      | lshr      | auto_pipe                | 0       |
+|    sparsemux_11_3_32_1_1_U15              |     |        | tmp_4          | sparsemux | compactencoding_dontcare | 0       |
+|    low_3_fu_624_p2                        |     |        | low_3          | add       | fabric                   | 0       |
+|    icmp_ln63_fu_642_p2                    |     |        | icmp_ln63      | setgt     | auto                     | 0       |
+|    add_ln51_fu_648_p2                     |     |        | add_ln51       | add       | fabric                   | 0       |
++-------------------------------------------+-----+--------+----------------+-----------+--------------------------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++--------------------+--------------+-----------+------+------+--------+---------------+------+---------+------------------+
+| Name               | Usage        | Type      | BRAM | URAM | Pragma | Variable      | Impl | Latency | Bitwidth, Depth, |
+|                    |              |           |      |      |        |               |      |         | Banks            |
++--------------------+--------------+-----------+------+------+--------+---------------+------+---------+------------------+
+| + hls_fm_search    |              |           | 5    | 0    |        |               |      |         |                  |
+|   control_s_axi_U  | interface    | s_axilite |      |      |        |               |      |         |                  |
+|   gmem_idx_m_axi_U | interface    | m_axi     | 2    |      |        |               |      |         |                  |
+|   gmem_pat_m_axi_U | interface    | m_axi     | 2    |      |        |               |      |         |                  |
+|   local_pattern_U  | ram_1p array |           | 1    |      |        | local_pattern | auto | 1       | 8, 128, 1        |
++--------------------+--------------+-----------+------+------+--------+---------------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Valid Pragma Syntax
++-----------------+----------------------------------------------+------------------------------------------------------+
+| Type            | Options                                      | Location                                             |
++-----------------+----------------------------------------------+------------------------------------------------------+
+| INTERFACE       | m_axi port=idx_data bundle=gmem_idx depth=1  | ../fm_index_hls.cpp:19 in hls_fm_search, idx_data    |
+| INTERFACE       | m_axi port=pattern bundle=gmem_pat depth=128 | ../fm_index_hls.cpp:20 in hls_fm_search, pattern     |
+| INTERFACE       | s_axilite port=pattern_len bundle=control    | ../fm_index_hls.cpp:22 in hls_fm_search, pattern_len |
+| INTERFACE       | s_axilite port=return bundle=control         | ../fm_index_hls.cpp:23 in hls_fm_search, return      |
+| ARRAY_PARTITION | variable=local_count complete dim=1          | ../fm_index_hls.cpp:26 in hls_fm_search, local_count |
+| PIPELINE        | ii=1                                         | ../fm_index_hls.cpp:29 in hls_fm_search              |
+| PIPELINE        | ii=1                                         | ../fm_index_hls.cpp:44 in hls_fm_search              |
+| PIPELINE        | ii=3                                         | ../fm_index_hls.cpp:52 in hls_fm_search              |
++-----------------+----------------------------------------------+------------------------------------------------------+
+
+

@@ -1,0 +1,4 @@
+domain_path: C:\Users\Nathan\Documents\SANDS\zcu102\platform\export\platform\sw\pmufw
+app_src_dir: E:\Xilinx\2025.1\Vitis\data\embeddedsw\lib\sw_apps\zynqmp_pmufw
+template: zynqmp_pmufw
+lang: c
